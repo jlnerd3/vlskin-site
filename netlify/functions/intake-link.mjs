@@ -57,12 +57,27 @@ export default async (req) => {
   const qa = (Array.isArray(b.answers) ? b.answers : []).slice(0, 40)
     .map(([q, a]) => [clean(q, 200), clean(a, 300).replace(/\s*\n+\s*/g, " / ")]);
   const { review, parts } = formatIntake(qa);
-  // Square shows this one field as a narrow column with no line breaks, so keep it to one
-  // short, readable line: warnings first, then skin type and goal. Full form is in Drive/email.
-  const get = (l) => (parts.find(([k]) => k === l) || [])[1];
-  const bits = [review.length ? "⚠ " + review.join(" · ") : "✓ No warnings"];
-  if (get("Skin type")) bits.push("Skin: " + get("Skin type"));
-  if (get("Wants help with")) bits.push("Goal: " + get("Wants help with").slice(0, 120));
+  // Square shows this one field as a narrow column with no line breaks, so pack every answer
+  // into one short line: warnings first, then the rest, then everything answered "no" grouped.
+  const SHORT = { "Skin type": "Skin", "Wants help with": "Goal", "Routine": "Routine", "Medications": "Meds",
+    "Recent treatments": "Treatments", "Sun/tanning": "Sun", "Photo permission": "Photos",
+    "Retinoid (last 7 days)": "Retinoid", "Accutane (last 6 months)": "Accutane", "Allergies": "Allergies",
+    "Pregnant/TTC/breastfeeding": "Pregnancy", "Heart/implant/device": "Heart/implant", "Medical conditions": "Conditions" };
+  const NO = /^(no|none|n\/?a|nope|nothing|not that i know( of)?|-|—)\.?$/i;
+  const FLAGGED = ["Retinoid (last 7 days)", "Accutane (last 6 months)", "Allergies", "Pregnant/TTC/breastfeeding",
+    "Heart/implant/device", "Medical conditions", "Recent treatments"];
+  const bits = [review.length ? "⚠ " + review.join(" · ") : "✓ No warnings"], nos = [];
+  let signed = false;
+  for (const [l, a] of parts) {
+    if (l === "Signed") { signed = true; continue; }
+    const k = SHORT[l] || l;
+    if (NO.test(a)) { if (l !== "Photo permission") nos.push(k); else bits.push("Photos: No"); continue; }
+    if (FLAGGED.includes(l) && review.length && review.some((r) => r.startsWith(l.split(" ")[0]))) continue;
+    if (FLAGGED.includes(l) && /^yes$/i.test(a)) continue;
+    bits.push(k + ": " + a.slice(0, 120));
+  }
+  if (nos.length) bits.push("No: " + nos.join(", ").toLowerCase().replace("accutane", "Accutane"));
+  if (signed) bits.push("Consent signed");
   const value = bits.join(" · ").slice(0, 1000);
 
   try {
