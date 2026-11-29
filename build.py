@@ -127,7 +127,7 @@ def footer():
       </div>
       <div>
         <h4>Explore</h4>
-        <ul><li><a href="/">Home</a></li><li><a href="/#facials">Facials &amp; pricing</a></li><li><a href="/contact">Contact</a></li><li><a href="{BOOK}">Book online</a></li><li><a href="/intake/">Intake form</a></li></ul>
+        <ul><li><a href="/">Home</a></li><li><a href="/#facials">Facials &amp; pricing</a></li><li><a href="/contact">Contact</a></li><li><a href="{BOOK}">Book online</a></li></ul>
       </div>
     </div>
     <div class="base"><span>© <span id="yr">2026</span> VL Skin · Sherman Oaks, Los Angeles</span><span>California licensed esthetician</span></div>
