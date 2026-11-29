@@ -38,7 +38,7 @@
   <a class="big" href="/book/">Book your facial</a>
   <a class="big" href="/contact/">Contact</a>
   <a class="btn btn-light drawer-book" href="/book/">Book a facial <span class="arr" aria-hidden="true">→</span></a>
-  <div class="meta">13542 Ventura Blvd (Room 5)<br>Sherman Oaks, CA 91423<br><a href="tel:+13237912141">(323) 791-2141</a> · <a href="mailto:vlskin.la@gmail.com">vlskin.la@gmail.com</a></div>
+  <div class="meta">13542 Ventura Blvd (Studio 5)<br>Sherman Oaks, CA 91423<br><a href="tel:+13237912141">(323) 791-2141</a> · <a href="mailto:vlskin.la@gmail.com">vlskin.la@gmail.com</a></div>
 </div>
 <style>
 #mbook{display:none!important}
@@ -251,7 +251,7 @@ $('p1').addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&(e.tar
 async function loadMonth(){const m=st.month,y=m.getFullYear(),mo=m.getMonth();const key=y+'-'+mo+'-'+st.svc+'-'+mins();if(st.avail[key])return st.avail[key];
  $('slots').innerHTML='';$('slotsH').textContent='Loading times…';
  const start=new Date(y,mo,1),end=new Date(y,mo+1,0);let slots=null;
- if(!st.demo){try{const r=await fetch('/.netlify/functions/availability?service='+st.svc+'&start='+ymd(start)+'&end='+ymd(end));if(!r.ok)throw 0;const j=await r.json();slots=j.slots}catch(_){st.down=true;return {}}}
+ if(!st.demo){try{const r=await fetch('/.netlify/functions/availability?service='+st.svc+'&start='+ymd(start)+'&end='+ymd(end)+'&extra='+(mins()-svc()[3]));if(!r.ok)throw 0;const j=await r.json();slots=j.slots}catch(_){st.down=true;return {}}}
  if(st.demo){slots=[];const now=new Date();for(let dd=1;dd<=end.getDate();dd++){const day=new Date(y,mo,dd);const w=day.getDay();if(w===0||w===1||day<now)continue;for(let h=10;h<17;h++)for(const mm of[0,30]){if((dd*7+h+mm)%5===0)continue;const t=new Date(Date.UTC(y,mo,dd,h+8,mm));slots.push({start_at:t.toISOString()})}}}
  if(!slots)return {};const byDay={};slots.forEach(s=>{const k=ymd(s.start_at);(byDay[k]=byDay[k]||[]).push(s)});st.avail[key]=byDay;return byDay}
 async function r2(){const m=st.month,y=m.getFullYear(),mo=m.getMonth();$('monthL').textContent=m.toLocaleDateString('en-US',{month:'long',year:'numeric'});
@@ -302,7 +302,7 @@ async function book(){const err=$('err4');err.textContent='';if(!$('agree').chec
   let res={status:'PENDING'};if(!st.demo){const r=await fetch('/.netlify/functions/book',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});res=await r.json();if(!r.ok)throw new Error(res.error||'Something went wrong. Please try again or text Vanessa at (323) 791-2141.')}
   done(res)}catch(x){err.textContent=x.message||'Something went wrong. Please try again.';sum()}}
 function done(res){st.booked=res.status;const s=svc();$('p5').innerHTML='<div class="done"><div class="tick">✓</div><h2>'+(res.status==='ACCEPTED'?'See you soon, ':'Thank you, ')+$('fn').value.trim()+'.</h2><p class="lead" style="max-width:460px;margin:8px auto 0">'+(res.status==='ACCEPTED'?'A confirmation is on its way to your email.':'Vanessa will confirm your appointment shortly. Watch your email and texts.')+'</p>'
- +'<div class="appt"><b style="font-weight:500">'+s[1]+'</b>'+(st.adds.size?'<br>+ '+[...st.adds].map(k=>AO[k][0]).join(', '):'')+'<br>'+fmtDay(st.slot.start_at)+' · '+fmtTime(st.slot.start_at)+'<br>13542 Ventura Blvd (Room 5), Sherman Oaks</div>'
+ +'<div class="appt"><b style="font-weight:500">'+s[1]+'</b>'+(st.adds.size?'<br>+ '+[...st.adds].map(k=>AO[k][0]).join(', '):'')+'<br>'+fmtDay(st.slot.start_at)+' · '+fmtTime(st.slot.start_at)+'<br>13542 Ventura Blvd (Studio 5), Sherman Oaks</div>'
  +'<p style="font-size:15px;margin:0 0 18px"><b style="font-weight:500">Before your visit:</b> please fill out your intake form so Vanessa can plan your facial.</p><div class="acts"><a class="btn btn-solid" href="/intake/">Fill out intake form <span class="arr">&rarr;</span></a><a class="btn btn-line" href="/">Back to VL Skin</a></div></div>';go(5)}
 // deep link
 if(!PAY){$('p4').querySelector('.lead').textContent='Review your appointment and book. Payment is collected at your visit.';$('card-container').closest('.fld').style.display='none';$('p4').querySelector('.policy').innerHTML='<b style="color:var(--ink)">Cancellation policy.</b> Please give at least 24 hours\' notice to cancel or move your appointment.';d.querySelector('.sum .dep').textContent='Nothing is charged today. Payment is at your visit.';$('bsteps').children[3].querySelector('i').textContent='Confirm'}
@@ -321,7 +321,7 @@ if(q&&st.svc){const c=d.querySelector('.bsv.sel');if(c&&innerWidth<900)setTimeou
       </div>
       <div>
         <h4>Visit</h4>
-        <ul><li><a href="https://www.google.com/maps/search/?api=1&query=13542+Ventura+Blvd+Sherman+Oaks+CA+91423" rel="noopener">13542 Ventura Blvd (Room 5)<br>Sherman Oaks, CA 91423</a></li><li>By appointment</li></ul>
+        <ul><li><a href="https://www.google.com/maps/search/?api=1&query=13542+Ventura+Blvd+Sherman+Oaks+CA+91423" rel="noopener">13542 Ventura Blvd (Studio 5)<br>Sherman Oaks, CA 91423</a></li><li>By appointment</li></ul>
       </div>
       <div>
         <h4>Contact</h4>

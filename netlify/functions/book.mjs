@@ -85,8 +85,11 @@ export default async (req, context) => {
       clean(c.note, 400) ? "Client note: " + clean(c.note, 400) : "",
     ].filter(Boolean).join("\n");
     const seg = { service_variation_id: v.id, service_variation_version: b.version || v.version };
+    // Hold the facial plus add-on time on Vanessa's calendar.
+    const want = Math.round(Number(b.minutes) || 0);
+    if (v.minutes && want > v.minutes && want <= v.minutes + 120) seg.duration_minutes = want;
     if (b.team_member_id) seg.team_member_id = clean(b.team_member_id, 40);
-    const r = await sq("/v2/bookings", {
+    const create = () => sq("/v2/bookings", {
       method: "POST",
       body: {
         idempotency_key: idem(),
@@ -99,7 +102,15 @@ export default async (req, context) => {
         },
       },
     });
-    return json({ booking_id: r.booking.id, status: r.booking.status });
+    let r;
+    try { r = await create(); }
+    catch (err) {
+      // If Square won't take the longer length, book the facial's standard length instead.
+      if (!seg.duration_minutes || /availab|conflict/i.test(err.message)) throw err;
+      delete seg.duration_minutes;
+      r = await create();
+    }
+    return json({ booking_id: r.booking.id, status: r.booking.status, minutes: r.booking.appointment_segments?.[0]?.duration_minutes });
   } catch (e) {
     if (payment) {
       try {

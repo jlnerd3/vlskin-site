@@ -5,7 +5,7 @@ import json, html, os
 SQ = "https://book.squareup.com/appointments/bj9b3g5pm6ix2a/location/LF4TMKNX3GC0X/services"
 BOOK = "/book/"
 IG = "https://www.instagram.com/vlskin.la/"
-ADDR1, ADDR2 = "13542 Ventura Blvd (Room 5)", "Sherman Oaks, CA 91423"
+ADDR1, ADDR2 = "13542 Ventura Blvd (Studio 5)", "Sherman Oaks, CA 91423"
 MAPS = "https://www.google.com/maps/search/?api=1&query=13542+Ventura+Blvd+Sherman+Oaks+CA+91423"
 PHONE, PHONE_HREF = "(323) 791-2141", "tel:+13237912141"
 EMAIL = "vlskin.la@gmail.com"
@@ -47,7 +47,7 @@ def ld():
         "@context": "https://schema.org", "@type": "BeautySalon", "name": "VL Skin",
         "description": DESC, "url": "https://vlskin.la/", "image": "https://vlskin.la/images/og.jpg",
         "telephone": "+1-323-791-2141", "email": EMAIL, "priceRange": "$99–$145",
-        "address": {"@type": "PostalAddress", "streetAddress": "13542 Ventura Blvd, Room 5",
+        "address": {"@type": "PostalAddress", "streetAddress": "13542 Ventura Blvd, Studio 5",
                     "addressLocality": "Sherman Oaks", "addressRegion": "CA", "postalCode": "91423", "addressCountry": "US"},
         "sameAs": [IG],
         "founder": {"@type": "Person", "name": "Vanessa", "jobTitle": "California licensed esthetician"},
