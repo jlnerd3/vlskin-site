@@ -3,7 +3,7 @@
 // "Review before treatment" (the warnings). Protected by a shared key (env INTAKE_KEY).
 // POST { email, given_name, family_name, phone, doc_url, answers: [[question, answer], ...] }   header: x-intake-key
 import crypto from "node:crypto";
-import { json, sq, idem } from "./lib/square.mjs";
+import { json, sq, idem, findCustomer } from "./lib/square.mjs";
 import { formatIntake } from "./lib/intakefmt.mjs";
 
 const STR = "https://developer-production-s.squarecdn.com/schemas/v1/common.json#squareup.common.String";
@@ -83,13 +83,9 @@ export default async (req) => {
 
   try {
     await ensureDefinitions();
-    const found = await sq("/v2/customers/search", {
-      method: "POST",
-      body: { query: { filter: { email_address: { exact: email } } }, limit: 1 },
-    });
-    let id = found.customers?.[0]?.id;
+    const c0 = await findCustomer(email, phoneE164(b.phone));
+    let id = c0?.id;
     // Clear the old long intake copy from the profile note (the summary field replaces it).
-    const c0 = found.customers?.[0];
     if (c0 && /INTAKE FORM \(/.test(c0.note || "")) {
       const rest = c0.note.replace(/INTAKE FORM \([^)]*\)[\s\S]*?(?=\n\n|$)\n*/g, "").trim();
       await sq("/v2/customers/" + c0.id, { method: "PUT", body: { note: rest, version: c0.version } }).catch(() => {});

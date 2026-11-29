@@ -1,6 +1,6 @@
 // Create the booking: find or create the client, take the $25 deposit, book the facial.
 // If the booking fails after the deposit went through, the deposit is refunded.
-import { json, sq, variation, addons as addonServices, idem, overLimit, LOCATION_ID } from "./lib/square.mjs";
+import { json, sq, variation, addons as addonServices, idem, overLimit, LOCATION_ID, findCustomer } from "./lib/square.mjs";
 
 const ID = /^[A-Z0-9]{10,40}$/;
 const DEPOSIT = 2500; // cents
@@ -42,11 +42,8 @@ export default async (req, context) => {
 
     // 1. Client: reuse an existing Square customer with this email, otherwise create one.
     let customerId;
-    const found = await sq("/v2/customers/search", {
-      method: "POST",
-      body: { query: { filter: { email_address: { exact: email } } }, limit: 1 },
-    });
-    if (found.customers?.length) customerId = found.customers[0].id;
+    const existing = await findCustomer(email, phone);
+    if (existing) customerId = existing.id;
     else {
       const made = await sq("/v2/customers", {
         method: "POST",

@@ -154,3 +154,16 @@ export function verify(state) {
 }
 
 export const idem = () => crypto.randomUUID();
+
+// Find a client by email, then by phone (E.164), so a different email on the intake or a
+// repeat booking still lands on the same Square profile. Returns the customer or null.
+export async function findCustomer(email, phoneE164) {
+  const tries = [];
+  if (email) tries.push({ email_address: { exact: email } });
+  if (phoneE164) tries.push({ phone_number: { exact: phoneE164 } });
+  for (const filter of tries) {
+    const r = await sq("/v2/customers/search", { method: "POST", body: { query: { filter }, limit: 1 } });
+    if (r.customers?.length) return r.customers[0];
+  }
+  return null;
+}
