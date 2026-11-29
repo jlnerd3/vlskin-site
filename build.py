@@ -80,7 +80,7 @@ def head(title, desc, path, extra=""):
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 <link rel="preload" href="/fonts/Montserrat-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/Inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/vl.css?v=10">
+<link rel="stylesheet" href="/assets/vl.css?v=11">
 {extra}
 <script type="speculationrules">{{"prefetch":[{{"source":"document","where":{{"href_matches":"/*"}},"eagerness":"moderate"}}]}}</script>
 </head>
@@ -233,7 +233,7 @@ def home():
 
   <section class="sec between" aria-label="Results">
     <div class="wrap split">
-      <div class="pic frame rise">{img("vlskin-dsc03300", "Portrait of Vanessa in her Sherman Oaks studio", "100vw")}</div>
+      <div class="pic frame rise">{img("vlskin-hero", "Vanessa giving a steam facial in her Sherman Oaks studio", "100vw")}</div>
       <div class="ig-band rise">
         <div class="eyebrow">On Instagram</div>
         <h2 class="h2">Healthy skin. <em>Real results.</em></h2>
