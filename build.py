@@ -156,7 +156,7 @@ def home():
     for n, dur, d, p, tag in SERVICES:
         t = f'<span class="tag">{tag}</span>' if tag else ""
         sid = SQ_IDS.get(n, "")
-        link = f'<a class="svc-link" href="{SQ}/{sid}" aria-label="Book {e(n)}"></a>' if sid else ""
+        link = f'<a class="svc-link" href="/book/?s={sid}" aria-label="Book {e(n)}"></a>' if sid else ""
         book = f'<span class="svc-book">Book this facial {ARR}</span>' if sid else ""
         svcs += f'<article class="svc rise"><h3>{e(n)}{t}</h3><div class="price">{p}</div><div class="dur">{e(dur)}</div><p>{e(d)}</p>{book}{link}</article>'
     return head("Facials in Sherman Oaks | VL Skin by Vanessa", DESC, "/", ld()) + "<body>\n" + header("home") + f"""
@@ -454,7 +454,8 @@ d.addEventListener('touchstart',e=>pre(e.target.closest&&e.target.closest('a[hre
 })();
 """
 
-REDIRECTS = """/book-preview*  https://book.squareup.com/appointments/bj9b3g5pm6ix2a/location/LF4TMKNX3GC0X/services  302!
+REDIRECTS = """/book-new*  /book/  301!
+/book-preview*  https://book.squareup.com/appointments/bj9b3g5pm6ix2a/location/LF4TMKNX3GC0X/services  302!
 /home  /  301
 /home-*  /  301
 /contact-1  /contact  301
@@ -571,7 +572,7 @@ def book_preview():
 
 def book_new():
     body = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "src", "booking.html"), encoding="utf-8").read()
-    return head("Book your facial | VL Skin", "Book your facial with Vanessa in Sherman Oaks.", "/book-new/", '<meta name="robots" content="noindex">') + "<body>\n" + header("book", inner=True) + body + footer()
+    return head("Book your facial | VL Skin", "Choose your facial with Vanessa in Sherman Oaks, pick a time and hold it with a $25 deposit. First facial $99.", "/book/") + "<body>\n" + header("book", inner=True) + body + footer()
 
 HEADERS = """/*
   X-Content-Type-Options: nosniff
@@ -589,7 +590,7 @@ HEADERS = """/*
 def main():
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "publish")
     w = lambda p, s: (os.makedirs(os.path.dirname(os.path.join(out, p)), exist_ok=True), open(os.path.join(out, p), "w").write(s))
-    w("index.html", home()); w("contact/index.html", contact()); w("thank-you/index.html", thanks()); w("intake/index.html", intake()); w("intake-complete/index.html", intake_complete()); w("book/index.html", book()); w("book-new/index.html", book_new()); 
+    w("index.html", home()); w("contact/index.html", contact()); w("thank-you/index.html", thanks()); w("intake/index.html", intake()); w("intake-complete/index.html", intake_complete()); w("book/index.html", book_new()); 
     w("assets/vl.js", JS); w("_redirects", REDIRECTS); w("_headers", HEADERS)
     w("robots.txt", "User-agent: *\nAllow: /\nSitemap: https://vlskin.la/sitemap.xml\n")
     w("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'

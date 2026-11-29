@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Book your facial | VL Skin</title>
-<meta name="description" content="Choose your facial with Vanessa in Sherman Oaks, then pick a time. First facial $99.">
+<meta name="description" content="Choose your facial with Vanessa in Sherman Oaks, pick a time and hold it with a $25 deposit. First facial $99.">
 <link rel="canonical" href="https://vlskin.la/book/">
 <meta name="theme-color" content="#2b2220">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="VL Skin">
 <meta property="og:title" content="Book your facial | VL Skin">
-<meta property="og:description" content="Choose your facial with Vanessa in Sherman Oaks, then pick a time. First facial $99.">
+<meta property="og:description" content="Choose your facial with Vanessa in Sherman Oaks, pick a time and hold it with a $25 deposit. First facial $99.">
 <meta property="og:url" content="https://vlskin.la/book/">
 <meta property="og:image" content="https://vlskin.la/images/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -20,53 +20,7 @@
 <link rel="preload" href="/fonts/Jost-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/Inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/vl.css?v=21">
-<style>
-.bk{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(32px,5vw,72px);align-items:start;padding-top:clamp(130px,12vw,150px);padding-bottom:120px}
-.bk-top{grid-column:1/-1;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
-.bk-top h1{font-size:clamp(34px,3.6vw,52px);line-height:1.04;margin:12px 0 0}
-.steps{display:flex;gap:26px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-.steps>span{display:flex;align-items:center;gap:9px}
-.steps b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);font-weight:500;font-size:10px;letter-spacing:0}
-.steps .on{color:var(--ink)}.steps .on b{background:var(--ink);color:var(--cream);border-color:var(--ink)}
-.grp{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:38px 0 6px;display:flex;align-items:center;gap:14px}
-.grp:first-child{margin-top:0}
-.grp::after{content:"";flex:1;height:1px;background:var(--line)}
-.svc2{display:grid;grid-template-columns:1fr auto;gap:6px 24px;padding:24px 4px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .2s;border-radius:6px}
-.svc2:hover{background:rgba(255,255,255,.45)}
-.svc2 h2{font-size:22px;margin:0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.svc2 .tag{font:500 9px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;background:var(--ink);color:var(--cream);padding:6px 9px;border-radius:20px;white-space:nowrap}
-.svc2 .pr{font-family:var(--serif);font-size:22px;text-align:right}
-.svc2 .meta{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.svc2 p{grid-column:1/-1;margin:6px 0 0;color:var(--muted);font-size:15px;line-height:1.6;max-width:620px}
-.svc2 .pick{grid-column:1/-1;justify-self:start;margin-top:10px;font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink);background:none;border:0;padding:6px 0;cursor:pointer;text-decoration:none}
-.svc2.sel{background:#fff;border:1px solid var(--ink);padding:24px 22px;margin:8px 0}
-.svc2.sel .pick{color:var(--brass)}
-.addons{grid-column:1/-1;margin-top:16px;border-top:1px solid var(--line);padding-top:14px;display:none}
-.svc2.sel .addons{display:block}
-.addons .lbl{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
-.ao{display:flex;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
-.ao:last-child{border-bottom:0}
-.ao span:first-child{flex:1}.ao span:last-child{color:var(--muted);font-size:13px}
-.sum{position:sticky;top:110px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:28px;box-shadow:0 24px 60px -40px rgba(43,31,29,.4)}
-.sum h2{font-size:24px;margin:0 0 18px}
-.sum .row{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding:10px 0;border-bottom:1px solid var(--line)}
-.sum .row.sub{font-size:13px;color:var(--muted)}
-.sum .dep{font-size:12px;color:var(--muted);margin-top:14px;line-height:1.55}
-.sum .btn{width:100%;justify-content:center;margin-top:20px}
-.sum .btn.dis{opacity:.35;pointer-events:none}
-.sum .note{font-size:12px;color:var(--muted);margin-top:14px;text-align:center}
-.sum .note a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-#mbook{display:none!important}
-@media(max-width:900px){
- .bk{grid-template-columns:1fr;padding-top:110px;padding-bottom:40px}
- .steps{gap:12px}.steps>span i{display:none}
- .sum{position:fixed;left:0;right:0;bottom:0;top:auto;border-radius:16px 16px 0 0;padding:16px 20px calc(18px + env(safe-area-inset-bottom));z-index:20;box-shadow:0 -12px 40px -20px rgba(43,31,29,.35)}
- .sum h2,.sum .row.sub,.sum .dep,.sum .note{display:none}
- .sum .row{border:0;padding:0 0 2px;font-size:15px}
- .sum .btn{margin-top:10px}
- footer{padding-bottom:150px}
-}
-</style>
+
 <script type="speculationrules">{"prefetch":[{"source":"document","where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 </head>
 <body>
@@ -86,30 +40,271 @@
   <a class="btn btn-light drawer-book" href="/book/">Book a facial <span class="arr" aria-hidden="true">→</span></a>
   <div class="meta">13542 Ventura Blvd (Room 5)<br>Sherman Oaks, CA 91423<br><a href="tel:+13237912141">(323) 791-2141</a> · <a href="mailto:vlskin.la@gmail.com">vlskin.la@gmail.com</a></div>
 </div>
-
+<style>
+#mbook{display:none!important}
+.bw{padding-top:clamp(120px,11vw,140px);padding-bottom:110px}
+.bw-top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:clamp(28px,3vw,40px)}
+.bw-top h1{font-size:clamp(34px,3.6vw,52px);line-height:1.04;margin:12px 0 0}
+.bsteps{display:flex;gap:24px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.bsteps>span{display:flex;align-items:center;gap:9px}
+.bsteps i{font-style:normal}
+.bsteps b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);font-weight:500;font-size:10px;letter-spacing:0;transition:.25s}
+.bsteps .on{color:var(--ink)}.bsteps .on b{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.bsteps .done b{background:var(--brass);border-color:var(--brass);color:#fff}
+.bw-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(32px,5vw,64px);align-items:start}
+.panel{min-width:0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:clamp(22px,3vw,40px);min-height:520px;box-shadow:0 30px 70px -50px rgba(43,31,29,.45)}
+.pane{display:none;animation:fadeup .35s ease}.pane.on{display:block}
+@keyframes fadeup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.pane h2{font-size:26px;margin:0 0 6px}.pane .lead{color:var(--muted);font-size:15px;margin:0 0 22px}
+.grp{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:30px 0 4px;display:flex;align-items:center;gap:14px}
+.grp:first-of-type{margin-top:8px}
+.grp::after{content:"";flex:1;height:1px;background:var(--line)}
+.bsv{border-bottom:1px solid var(--line);padding:18px 14px;margin:0 -14px;border-radius:6px;cursor:pointer;transition:background .2s}
+.bsv:hover{background:var(--cream)}
+.svc-h{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:4px 14px;align-items:start}
+.radio{width:20px;height:20px;border-radius:50%;border:1px solid var(--ink);margin-top:4px;position:relative}
+.bsv.sel .radio::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--ink)}
+.bsv h3{font-size:20px;margin:0;min-width:0;overflow-wrap:anywhere;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.btag{font:500 9px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;background:var(--ink);color:var(--cream);padding:6px 9px;border-radius:20px;white-space:nowrap}
+.bsv .pr{font-family:var(--serif);font-size:20px}
+.bsv .bmeta{grid-column:2;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.bsv p{grid-column:2/-1;margin:6px 0 0;color:var(--muted);font-size:14.5px;line-height:1.6}
+.bsv.sel{background:var(--cream);cursor:default}
+.adds{display:none;margin:16px 0 4px 36px;border-top:1px solid var(--line);padding-top:12px}
+.bsv.sel .adds{display:block}
+.adds .lbl{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.ao{display:flex;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px;cursor:pointer;user-select:none}
+.ao:last-child{border-bottom:0}
+.ao .bx{width:20px;height:20px;border:1px solid var(--ink);border-radius:5px;display:grid;place-items:center;font-size:12px;flex:none;background:#fff}
+.ao.on .bx{background:var(--ink);color:var(--cream)}
+.ao .n{flex:1}.ao .m{color:var(--muted);font-size:13px}
+/* time */
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin:6px 0 14px}
+.cal-h b{font-family:var(--serif);font-weight:400;font-size:20px}
+.cal-h button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:16px}
+.cal-h button:disabled{opacity:.3;cursor:default}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+.cal .dow{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);padding:6px 0}
+.cal button{aspect-ratio:1;max-height:52px;border:0;border-radius:50%;background:none;font:15px var(--sans);color:var(--muted);opacity:.45;cursor:default}
+.cal button.av{opacity:1;color:var(--ink);cursor:pointer;position:relative}
+.cal button.av::after{content:"";position:absolute;left:50%;bottom:7px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--brass)}
+.cal button.av:hover{background:var(--cream)}
+.cal button.pick{background:var(--ink);color:var(--cream)}
+.cal button.pick::after{background:var(--cream)}
+.slots-h{margin:26px 0 10px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.slots button{padding:12px 6px;border:1px solid var(--line);border-radius:30px;background:#fff;font:14px var(--sans);cursor:pointer}
+.slots button:hover{border-color:var(--ink)}
+.slots button.pick{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.muted{color:var(--muted);font-size:14px}
+.loading{color:var(--muted);font-size:14px;padding:18px 0}
+/* details */
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fgrid .full{grid-column:1/-1}
+.fld label{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.fld input,.fld textarea{width:100%;border:1px solid var(--line);border-radius:6px;padding:13px 14px;font:15px var(--sans);background:#fff;color:var(--ink)}
+.fld input:focus,.fld textarea:focus{outline:none;border-color:var(--ink)}
+.fld textarea{min-height:90px;resize:vertical}
+.chk{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.55;margin-top:18px;color:var(--ink)}
+.chk input{margin-top:3px;width:18px;height:18px;accent-color:#2b2220;flex:none}
+.policy{background:var(--cream);border-radius:6px;padding:16px 18px;font-size:13.5px;line-height:1.6;color:var(--muted);margin-top:18px}
+.card-box{border:1px solid var(--line);border-radius:6px;padding:14px;min-height:56px;margin-top:6px;background:#fff}
+.err{color:#9b2c2c;font-size:13.5px;margin-top:12px;min-height:18px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
+.back{background:none;border:0;font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;cursor:pointer;color:var(--ink);padding:10px 0}
+.nav .btn.dis{opacity:.35;pointer-events:none}
+/* summary */
+.sum{position:sticky;top:110px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:26px;box-shadow:0 30px 70px -50px rgba(43,31,29,.45)}
+.sum h2{font-size:22px;margin:0 0 14px}
+.sum .row{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding:9px 0;border-bottom:1px solid var(--line)}
+.sum .row.sub{font-size:13px;color:var(--muted)}
+.sum .when{font-size:14px;padding:12px 0;border-bottom:1px solid var(--line);display:none}
+.sum .when.on{display:block}
+.sum .tot{display:flex;justify-content:space-between;font-family:var(--serif);font-size:22px;padding-top:14px}
+.sum .dep{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.55}
+.sum .bnote{font-size:12px;color:var(--muted);margin-top:16px;text-align:center}
+.sum .bnote a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.sum .sbtn{width:100%;justify-content:center;margin-top:18px}
+.sum .sbtn.dis{opacity:.35;pointer-events:none}
+.nav .btn{display:none}
+.bkbar{display:none}
+/* done */
+.done{text-align:center;padding:30px 10px}
+.done .tick{width:62px;height:62px;border-radius:50%;background:var(--ink);color:var(--cream);display:grid;place-items:center;font-size:26px;margin:0 auto 20px}
+.done h2{font-size:clamp(28px,3vw,38px)}
+.done .appt{display:inline-block;text-align:left;background:var(--cream);border-radius:8px;padding:18px 22px;margin:18px 0 24px;font-size:15px;line-height:1.7}
+.done .acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.demo{font:500 10px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;background:#f3e3c3;color:#6b4e16;padding:6px 10px;border-radius:20px;margin-left:10px;vertical-align:middle;display:none}
+.demo.on{display:inline-block}
+@media(max-width:900px){
+ .bw{padding-top:104px;padding-bottom:30px}
+ .bw-top{margin-bottom:18px}
+ .bsteps{gap:10px}.bsteps i{display:none}
+ .bw-grid{grid-template-columns:minmax(0,1fr)}
+ .panel{padding:20px 18px;border-radius:10px;min-height:0}
+ .sum{display:none}
+ .fgrid{grid-template-columns:1fr}
+ .nav .btn{display:none}
+ .bkbar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-radius:16px 16px 0 0;padding:14px 20px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -14px 40px -22px rgba(43,31,29,.45)}
+ .bkbar .r{display:flex;justify-content:space-between;font-size:14px;margin-bottom:10px;gap:10px}
+ .bkbar .r span:first-child{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .bkbar .r b{font-family:var(--serif);font-weight:400;font-size:18px}
+ .bkbar .btn{width:100%;justify-content:center}
+ .bkbar .btn.dis{opacity:.35;pointer-events:none}
+ footer{padding-bottom:150px}
+ .cal button{max-height:46px}
+ html{scroll-padding-bottom:150px}
+ .bsv{margin:0;padding:16px 8px}
+ .adds{margin-left:0}
+ .bsv h3{font-size:18px}
+ .ao .m{white-space:nowrap}
+}
+</style>
 <main id="main">
-<div class="wrap bk">
- <div class="bk-top">
-  <div><div class="eyebrow">Online booking</div><h1>Choose your facial.</h1></div>
-  <div class="steps" aria-label="Booking steps"><span class="on"><b>1</b><i>Facial</i></span><span><b>2</b><i>Time</i></span><span><b>3</b><i>Details</i></span><span><b>4</b><i>Confirm</i></span></div>
+<div class="wrap bw">
+ <div class="bw-top">
+  <div><div class="eyebrow">Online booking</div><h1 id="title">Choose your facial.<span class="demo" id="demo">Preview</span></h1></div>
+  <div class="bsteps" id="bsteps"><span class="on"><b>1</b><i>Facial</i></span><span><b>2</b><i>Time</i></span><span><b>3</b><i>Details</i></span><span><b>4</b><i>Deposit</i></span></div>
  </div>
- <div class="bk-list"><div class="grp">Start here</div><article class="svc2" data-id="DW3CXB4X5ZXCHLDQDO6XQCB6" data-n="First-Time Client Special" data-p="99" data-d="1 hr 5 min"><h2>First-Time Client Special<span class="tag">New clients</span></h2><div class="pr">$99</div><div class="meta">1 hr 5 min</div><p>A skin analysis and a customized facial, with one treatment chosen for your skin: LED, oxygen infusion, microdermabrasion or high frequency.</p><a class="pick" href="https://book.squareup.com/appointments/bj9b3g5pm6ix2a/location/LF4TMKNX3GC0X/services/DW3CXB4X5ZXCHLDQDO6XQCB6">Select <span class="arr" aria-hidden="true">→</span></a><div class="addons"><div class="lbl">Optional add-ons · you’ll choose these on the next step</div><div class="ao"><span>LED light therapy</span><span>+10 min · $10</span></div><div class="ao"><span>Nano infusion</span><span>+10 min · $25</span></div><div class="ao"><span>High frequency</span><span>+5 min · $10</span></div><div class="ao"><span>Microdermabrasion</span><span>+10 min · $15</span></div><div class="ao"><span>Oxygen infusion</span><span>+5 min · $10</span></div></div></article><div class="grp">Facials</div><article class="svc2" data-id="SS35KFPBONPUJAXSMQ5HYZ7Z" data-n="Essential Facial" data-p="100" data-d="45 min"><h2>Essential Facial</h2><div class="pr">$100</div><div class="meta">45 min</div><p>A focused refresh: double cleanse, skin analysis, exfoliation, extractions as needed and finishing skincare.</p><a class="pick" href="https://book.squareup.com/appointments/bj9b3g5pm6ix2a/location/LF4TMKNX3GC0X/services/SS35KFPBONPUJAXSMQ5HYZ7Z">Select <span class="arr" aria-hidden="true">→</span></a><div class="addons"><div class="lbl">Optional add-ons · you’ll choose these on the next step</div><div class="ao"><span>LED light therapy</span><span>+10 min · $10</span></div><div class="ao"><span>Nano infusion</span><span>+10 min · $25</span></div><div class="ao"><span>High frequency</span><span>+5 min · $10</span></div><div class="ao"><span>Microdermabrasion</span><span>+10 min · $15</span></div><div class="ao"><span>Oxygen infusion</span><span>+5 min · $10</span></div></div></article><article class="svc2" data-id="QTALNY6LC4LELE6OKVDTRDWL" data-n="Signature Facial" data-p="110" data-d="1 hr"><h2>Signature Facial</h2><div class="pr">$110</div><div class="meta">1 hr</div><p>Vanessa’s core facial, built around your skin that day. Extractions as needed, a treatment mask and LED light therapy.</p><a class="pick" href="https://book.squareup.com/appointments/bj9b3g5pm6ix2a/location/LF4TMKNX3GC0X/services/QTALNY6LC4LELE6OKVDTRDWL">Select <span class="arr" aria-hidden="true">→</span></a><div class="addons"><div class="lbl">Optional add-ons · you’ll choose these on the next step</div><div class="ao"><span>Nano infusion</span><span>+10 min · $25</span></div><div class="ao"><span>High frequency</span><span>+5 min · $10</span></div><div class="ao"><span>Microdermabrasion</span><span>+10 min · $15</span></div><div class="ao"><span>Oxygen infusion</span><span>+5 min · $10</span></div></div></article><article class="svc2" data-id="RTQJVXSZYXTHTI62B6NK76A5" data-n="Nano Infusion Facial" data-p="135" data-d="1 hr 15 min"><h2>Nano Infusion Facial</h2><div class="pr">$135</div><div class="meta">1 hr 15 min</div><p>For skin that looks tired or dull. Nano infusion with a customized vitamin C or peptide ampoule, LED therapy and a treatment mask.</p><a class="pick" href="https://book.squareup.com/appointments/bj9b3g5pm6ix2a/location/LF4TMKNX3GC0X/services/RTQJVXSZYXTHTI62B6NK76A5">Select <span class="arr" aria-hidden="true">→</span></a><div class="addons"><div class="lbl">Optional add-ons · you’ll choose these on the next step</div><div class="ao"><span>High frequency</span><span>+5 min · $10</span></div><div class="ao"><span>Microdermabrasion</span><span>+10 min · $15</span></div><div class="ao"><span>Oxygen infusion</span><span>+5 min · $10</span></div></div></article><article class="svc2" data-id="YUYAHW3LXVG6YRKEBILPJR37" data-n="Firming Peptide Facial" data-p="145" data-d="1 hr 15 min"><h2>Firming Peptide Facial</h2><div class="pr">$145</div><div class="meta">1 hr 15 min</div><p>An age-defying treatment: Circadia’s firming peptide mask, advanced peptides and red LED light therapy.</p><a class="pick" href="https://book.squareup.com/appointments/bj9b3g5pm6ix2a/location/LF4TMKNX3GC0X/services/YUYAHW3LXVG6YRKEBILPJR37">Select <span class="arr" aria-hidden="true">→</span></a><div class="addons"><div class="lbl">Optional add-ons · you’ll choose these on the next step</div><div class="ao"><span>Nano infusion</span><span>+10 min · $25</span></div><div class="ao"><span>High frequency</span><span>+5 min · $10</span></div><div class="ao"><span>Microdermabrasion</span><span>+10 min · $15</span></div><div class="ao"><span>Oxygen infusion</span><span>+5 min · $10</span></div></div></article><div class="grp">Treatments</div><article class="svc2" data-id="M5AKVOP5SOLAZM7KXMSHX4WH" data-n="Microdermabrasion Facial" data-p="120" data-d="1 hr 10 min"><h2>Microdermabrasion Facial</h2><div class="pr">$120</div><div class="meta">1 hr 10 min</div><a class="pick" href="https://book.squareup.com/appointments/bj9b3g5pm6ix2a/location/LF4TMKNX3GC0X/services/M5AKVOP5SOLAZM7KXMSHX4WH">Select <span class="arr" aria-hidden="true">→</span></a><div class="addons"><div class="lbl">Optional add-ons · you’ll choose these on the next step</div><div class="ao"><span>LED light therapy</span><span>+10 min · $10</span></div><div class="ao"><span>Nano infusion</span><span>+10 min · $25</span></div><div class="ao"><span>High frequency</span><span>+5 min · $10</span></div><div class="ao"><span>Microdermabrasion</span><span>+10 min · $15</span></div><div class="ao"><span>Oxygen infusion</span><span>+5 min · $10</span></div></div></article><article class="svc2" data-id="F6XW4XGBFWYV6EDPXR7QYWQW" data-n="Microdermabrasion + Oxygen Infusion Facial" data-p="130" data-d="1 hr 15 min"><h2>Microdermabrasion + Oxygen Infusion Facial</h2><div class="pr">$130</div><div class="meta">1 hr 15 min</div><a class="pick" href="https://book.squareup.com/appointments/bj9b3g5pm6ix2a/location/LF4TMKNX3GC0X/services/F6XW4XGBFWYV6EDPXR7QYWQW">Select <span class="arr" aria-hidden="true">→</span></a><div class="addons"><div class="lbl">Optional add-ons · you’ll choose these on the next step</div><div class="ao"><span>LED light therapy</span><span>+10 min · $10</span></div><div class="ao"><span>Nano infusion</span><span>+10 min · $25</span></div><div class="ao"><span>High frequency</span><span>+5 min · $10</span></div><div class="ao"><span>Microdermabrasion</span><span>+10 min · $15</span></div><div class="ao"><span>Oxygen infusion</span><span>+5 min · $10</span></div></div></article><article class="svc2" data-id="3GKQ5UV4GV2YREDFDE7FLR5R" data-n="Customized Peel Facial · No Downtime" data-p="140" data-d="1 hr 10 min"><h2>Customized Peel Facial · No Downtime</h2><div class="pr">$140</div><div class="meta">1 hr 10 min</div><a class="pick" href="https://book.squareup.com/appointments/bj9b3g5pm6ix2a/location/LF4TMKNX3GC0X/services/3GKQ5UV4GV2YREDFDE7FLR5R">Select <span class="arr" aria-hidden="true">→</span></a><div class="addons"><div class="lbl">Optional add-ons · you’ll choose these on the next step</div><div class="ao"><span>LED light therapy</span><span>+10 min · $10</span></div><div class="ao"><span>Nano infusion</span><span>+10 min · $25</span></div><div class="ao"><span>High frequency</span><span>+5 min · $10</span></div><div class="ao"><span>Microdermabrasion</span><span>+10 min · $15</span></div><div class="ao"><span>Oxygen infusion</span><span>+5 min · $10</span></div></div></article><article class="svc2" data-id="WO6PLXO47FBMY2SHNZXOKNZP" data-n="The Back Facial" data-p="100" data-d="45 min"><h2>The Back Facial</h2><div class="pr">$100</div><div class="meta">45 min</div><a class="pick" href="https://book.squareup.com/appointments/bj9b3g5pm6ix2a/location/LF4TMKNX3GC0X/services/WO6PLXO47FBMY2SHNZXOKNZP">Select <span class="arr" aria-hidden="true">→</span></a><div class="addons"><div class="lbl">Optional add-ons · you’ll choose these on the next step</div><div class="ao"><span>LED light therapy</span><span>+10 min · $10</span></div><div class="ao"><span>Nano infusion</span><span>+10 min · $25</span></div><div class="ao"><span>High frequency</span><span>+5 min · $10</span></div><div class="ao"><span>Microdermabrasion</span><span>+10 min · $15</span></div><div class="ao"><span>Oxygen infusion</span><span>+5 min · $10</span></div></div></article></div>
- <aside class="sum" id="sum" aria-live="polite">
-  <h2>Your appointment</h2>
-  <div class="row"><span>Choose a facial to start</span></div>
-  <div class="row sub">Add-ons and time come next</div>
-  <div class="dep">A $25 deposit holds your time. The rest is paid at your visit.</div>
-  <a class="btn btn-solid dis" aria-disabled="true" href="https://book.squareup.com/appointments/bj9b3g5pm6ix2a/location/LF4TMKNX3GC0X/services">Choose a time <span class="arr" aria-hidden="true">→</span></a>
-  <div class="note">New client? <a href="/intake/">Intake form</a></div>
- </aside>
+ <div class="bw-grid">
+  <section class="panel" aria-live="polite">
+   <div class="pane on" data-step="1" id="p1"></div>
+   <div class="pane" data-step="2" id="p2">
+    <p class="lead" id="p2lead">Times are shown in Pacific time.</p>
+    <div class="cal-h"><button type="button" id="prevM" aria-label="Previous month">&larr;</button><b id="monthL"></b><button type="button" id="nextM" aria-label="Next month">&rarr;</button></div>
+    <div class="cal" id="cal"></div>
+    <div class="slots-h" id="slotsH">Choose a day</div>
+    <div class="slots" id="slots"></div>
+   </div>
+   <div class="pane" data-step="3" id="p3">
+    <p class="lead">So Vanessa knows who's coming. Returning clients, use the same email or phone as before.</p>
+    <form id="fDetails" class="fgrid" novalidate>
+     <div class="fld"><label for="fn">First name</label><input id="fn" autocomplete="given-name" required></div>
+     <div class="fld"><label for="ln">Last name</label><input id="ln" autocomplete="family-name" required></div>
+     <div class="fld"><label for="em">Email</label><input id="em" type="email" autocomplete="email" required></div>
+     <div class="fld"><label for="ph">Mobile phone</label><input id="ph" type="tel" autocomplete="tel" required></div>
+     <div class="fld full"><label for="nt">Anything Vanessa should know? (optional)</label><textarea id="nt"></textarea></div>
+    </form>
+    <div class="err" id="err3"></div>
+   </div>
+   <div class="pane" data-step="4" id="p4">
+    <p class="lead">A $25 deposit holds your appointment. It goes toward your facial, and the rest is paid at your visit.</p>
+    <div class="fld"><label>Card</label><div class="card-box" id="card-container"><span class="muted" id="cardPh">Secure card form loads here.</span></div></div>
+    <div class="policy"><b style="color:var(--ink)">Cancellation policy.</b> Please give at least 24 hours' notice to cancel or move your appointment; your deposit transfers to the new time. Cancellations with less than 24 hours' notice, or no-shows, forfeit the deposit.</div>
+    <label class="chk"><input type="checkbox" id="agree"> I agree to the cancellation policy.</label>
+    <div class="err" id="err4"></div>
+   </div>
+   <div class="pane" data-step="5" id="p5"></div>
+   <div class="nav" id="nav" style="display:none"><button type="button" class="back" id="backB">&larr; Back</button><a href="#" class="btn btn-solid dis" id="nextB">Choose a time <span class="arr" aria-hidden="true">&rarr;</span></a></div>
+  </section>
+  <aside class="sum" id="sum">
+   <h2>Your appointment</h2>
+   <div id="sumRows"><div class="row sub"><span>Choose a facial to start</span></div></div>
+   <div class="when" id="sumWhen"></div>
+   <div class="tot"><span>Total</span><span id="sumTot">$0</span></div>
+   <div class="dep">$25 deposit today. The rest is paid at your visit.</div>
+   <a href="#" class="btn btn-solid sbtn dis" id="sumB">Choose a time <span class="arr" aria-hidden="true">&rarr;</span></a>
+   <div class="bnote">New client? <a href="/intake/">Intake form</a></div>
+  </aside>
+ </div>
 </div>
 </main>
-<script>(()=>{const d=document,L=[...d.querySelectorAll('.svc2')],S=d.getElementById('sum');
-const pick=(a,scroll)=>{L.forEach(x=>{x.classList.toggle('sel',x===a);x.querySelector('.pick').innerHTML=x===a?'\u2713 Selected':'Select <span class="arr" aria-hidden="true">\u2192</span>'});
- S.querySelector('.row').innerHTML='<span>'+a.dataset.n+'</span><span>$'+a.dataset.p+'</span>';S.querySelector('.row.sub').textContent=a.dataset.d+' \u00b7 add-ons and time on the next step';
- const b=S.querySelector('.btn');b.href='https://book.squareup.com/appointments/bj9b3g5pm6ix2a/location/LF4TMKNX3GC0X/services/'+a.dataset.id;b.classList.remove('dis');b.removeAttribute('aria-disabled');history.replaceState(null,'','?s='+a.dataset.id);if(scroll)a.scrollIntoView({block:'nearest',behavior:'smooth'})};
-L.forEach(a=>{a.addEventListener('click',ev=>{if(a.classList.contains('sel')&&ev.target.closest('.pick'))return;ev.preventDefault();pick(a,true)})});
-const s=new URLSearchParams(location.search).get('s');const f=L.find(x=>x.dataset.id===s);if(f)pick(f,false);})()</script>
+<div class="bkbar" id="mbar"><div class="r"><span id="mbarL">Choose a facial</span><b id="mbarT">$0</b></div><a href="#" class="btn btn-solid dis" id="mbarB">Choose a time <span class="arr" aria-hidden="true">&rarr;</span></a></div>
+<script>
+(()=>{
+const AO={led:['LED light therapy',10,10],nano:['Nano infusion',25,10],hf:['High frequency',10,5],micro:['Microdermabrasion',15,10],oxy:['Oxygen infusion',10,5]};
+const ALL=['led','nano','hf','micro','oxy'];
+const S=[
+ ['Start here',[['DW3CXB4X5ZXCHLDQDO6XQCB6','First-Time Client Special',99,65,'A skin analysis and a customized facial, with one treatment chosen for your skin: LED, oxygen infusion, microdermabrasion or high frequency.',ALL,'New clients']]],
+ ['Facials',[
+  ['SS35KFPBONPUJAXSMQ5HYZ7Z','Essential Facial',100,45,'A focused refresh: double cleanse, skin analysis, exfoliation, extractions as needed and finishing skincare.',ALL],
+  ['QTALNY6LC4LELE6OKVDTRDWL','Signature Facial',110,60,'Vanessa’s core facial, built around your skin that day. Extractions as needed, a treatment mask and LED light therapy.',['nano','hf','micro','oxy']],
+  ['RTQJVXSZYXTHTI62B6NK76A5','Nano Infusion Facial',135,75,'For skin that looks tired or dull. Nano infusion with a customized vitamin C or peptide ampoule, LED therapy and a treatment mask.',['hf','micro','oxy']],
+  ['YUYAHW3LXVG6YRKEBILPJR37','Firming Peptide Facial',145,75,'An age-defying treatment: Circadia’s firming peptide mask, advanced peptides and red LED light therapy.',['nano','hf','micro','oxy']]]],
+ ['Treatments',[
+  ['M5AKVOP5SOLAZM7KXMSHX4WH','Microdermabrasion Facial',120,70,'',ALL],
+  ['F6XW4XGBFWYV6EDPXR7QYWQW','Microdermabrasion + Oxygen Infusion Facial',130,75,'',ALL],
+  ['3GKQ5UV4GV2YREDFDE7FLR5R','Customized Peel Facial · No Downtime',140,70,'',ALL],
+  ['WO6PLXO47FBMY2SHNZXOKNZP','The Back Facial',100,45,'',ALL]]]];
+const SV=S.flatMap(g=>g[1]);const d=document,$=id=>d.getElementById(id);
+const st={step:1,svc:null,adds:new Set(),day:null,slot:null,month:null,avail:{},demo:false};
+const dur=m=>m>=60?(Math.floor(m/60)+' hr'+(m%60?' '+m%60+' min':'')):m+' min';
+const TZ='America/Los_Angeles';
+const fmtDay=dt=>new Date(dt).toLocaleDateString('en-US',{timeZone:TZ,weekday:'long',month:'long',day:'numeric'});
+const fmtTime=dt=>new Date(dt).toLocaleTimeString('en-US',{timeZone:TZ,hour:'numeric',minute:'2-digit'});
+const ymd=dt=>new Date(dt).toLocaleDateString('en-CA',{timeZone:TZ});
+const svc=()=>SV.find(x=>x[0]===st.svc);
+const total=()=>{const s=svc();if(!s)return 0;let t=s[2];st.adds.forEach(k=>t+=AO[k][1]);return t};
+const mins=()=>{const s=svc();if(!s)return 0;let m=s[3];st.adds.forEach(k=>m+=AO[k][2]);return m};
+// step 1
+function r1(){$('p1').innerHTML=S.map(([g,items])=>'<div class="grp">'+g+'</div>'+items.map(([id,n,p,m,desc,ao,tag])=>{const sel=id===st.svc;
+ return '<div class="bsv'+(sel?' sel':'')+'" data-id="'+id+'"><div class="svc-h"><span class="radio"></span><h3>'+n+(tag?'<span class="btag">'+tag+'</span>':'')+'</h3><span class="pr">$'+p+'</span><span class="bmeta">'+dur(m)+'</span>'+(desc?'<p>'+desc+'</p>':'')+'</div>'
+ +'<div class="adds"><div class="lbl">Enhance your facial · optional</div>'+ao.map(k=>'<div class="ao'+(st.adds.has(k)?' on':'')+'" data-a="'+k+'" role="checkbox" tabindex="0" aria-checked="'+st.adds.has(k)+'"><span class="bx">'+(st.adds.has(k)?'✓':'')+'</span><span class="n">'+AO[k][0]+'</span><span class="m">+'+AO[k][2]+' min · $'+AO[k][1]+'</span></div>').join('')+'</div></div>'}).join('')).join('')}
+$('p1').addEventListener('click',e=>{const a=e.target.closest('.ao');if(a){const k=a.dataset.a;st.adds.has(k)?st.adds.delete(k):st.adds.add(k);st.day=st.slot=null;st.avail={};r1();sum();return}
+ const s=e.target.closest('.bsv');if(s&&s.dataset.id!==st.svc){st.svc=s.dataset.id;st.adds.clear();st.day=st.slot=null;st.avail={};r1();sum();s.scrollIntoView&&0}});
+$('p1').addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&e.target.classList.contains('ao')){e.preventDefault();e.target.click()}});
+// availability
+async function loadMonth(){const m=st.month,y=m.getFullYear(),mo=m.getMonth();const key=y+'-'+mo+'-'+st.svc+'-'+mins();if(st.avail[key])return st.avail[key];
+ $('slots').innerHTML='';$('slotsH').textContent='Loading times…';
+ const start=new Date(y,mo,1),end=new Date(y,mo+1,0);let slots=null;
+ if(!st.demo){try{const r=await fetch('/.netlify/functions/availability?service='+st.svc+'&start='+ymd(start)+'&end='+ymd(end));if(!r.ok)throw 0;const j=await r.json();slots=j.slots}catch(_){st.down=true;return {}}}
+ if(st.demo){slots=[];const now=new Date();for(let dd=1;dd<=end.getDate();dd++){const day=new Date(y,mo,dd);const w=day.getDay();if(w===0||w===1||day<now)continue;for(let h=10;h<17;h++)for(const mm of[0,30]){if((dd*7+h+mm)%5===0)continue;const t=new Date(Date.UTC(y,mo,dd,h+8,mm));slots.push({start_at:t.toISOString()})}}}
+ if(!slots)return {};const byDay={};slots.forEach(s=>{const k=ymd(s.start_at);(byDay[k]=byDay[k]||[]).push(s)});st.avail[key]=byDay;return byDay}
+async function r2(){const m=st.month,y=m.getFullYear(),mo=m.getMonth();$('monthL').textContent=m.toLocaleDateString('en-US',{month:'long',year:'numeric'});
+ const now=new Date();$('prevM').disabled=(y===now.getFullYear()&&mo===now.getMonth());const lim=new Date(now.getFullYear(),now.getMonth()+3,1);$('nextM').disabled=new Date(y,mo+1,1)>=lim;
+ const byDay=await loadMonth();if(st.down){$('cal').innerHTML='';$('slotsH').textContent='Online booking is being set up';$('slots').innerHTML='<span class="muted">Please text Vanessa at <a href="sms:+13237912141">(323) 791-2141</a> to book.</span>';return}if(!Object.keys(byDay).length&&!st.skipped&&!$('nextM').disabled){st.skipped=true;st.month=new Date(y,mo+1,1);return r2()}const first=new Date(y,mo,1).getDay(),n=new Date(y,mo+1,0).getDate();
+ let h=['Su','Mo','Tu','We','Th','Fr','Sa'].map(x=>'<span class="dow">'+x+'</span>').join('');for(let i=0;i<first;i++)h+='<span></span>';
+ for(let dd=1;dd<=n;dd++){const k=y+'-'+String(mo+1).padStart(2,'0')+'-'+String(dd).padStart(2,'0');const av=!!byDay[k];h+='<button type="button" data-k="'+k+'" class="'+(av?'av':'')+(st.day===k?' pick':'')+'"'+(av?'':' disabled')+' aria-label="'+k+(av?'':' unavailable')+'">'+dd+'</button>'}
+ $('cal').innerHTML=h;
+ if(!st.day){const ks=Object.keys(byDay).sort();$('slotsH').textContent=ks.length?'Choose a day':'No open times this month';$('slots').innerHTML=ks.length?'':'<span class="muted">Try the next month.</span>'}else rSlots(byDay)}
+function rSlots(byDay){const list=(byDay[st.day]||[]);$('slotsH').textContent=fmtDay(list[0]?list[0].start_at:st.day+'T12:00:00');
+ $('slots').innerHTML=list.map((s,i)=>'<button type="button" data-i="'+i+'" class="'+(st.slot&&st.slot.start_at===s.start_at?'pick':'')+'">'+fmtTime(s.start_at)+'</button>').join('')}
+$('cal').addEventListener('click',async e=>{const b=e.target.closest('button.av');if(!b)return;st.day=b.dataset.k;st.slot=null;const byDay=await loadMonth();d.querySelectorAll('#cal button').forEach(x=>x.classList.toggle('pick',x===b));rSlots(byDay);sum()});
+$('slots').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const byDay=await loadMonth();st.slot=byDay[st.day][+b.dataset.i];d.querySelectorAll('#slots button').forEach(x=>x.classList.toggle('pick',x===b));sum();if(innerWidth<900)$('mbar').scrollIntoView})
+$('prevM').onclick=()=>{st.month=new Date(st.month.getFullYear(),st.month.getMonth()-1,1);st.day=null;r2()};
+$('nextM').onclick=()=>{st.month=new Date(st.month.getFullYear(),st.month.getMonth()+1,1);st.day=null;r2()};
+// summary + nav
+const LABEL={1:'Choose a time',2:'Continue',3:'Continue to deposit',4:'Book appointment · $25 deposit'};
+function ready(){if(st.step===1)return !!st.svc;if(st.step===2)return !!st.slot;if(st.step===3)return true;if(st.step===4)return true;return false}
+function sum(){const s=svc();let rows=s?['<div class="row"><span>'+s[1]+'</span><span>$'+s[2]+'</span></div>']:['<div class="row sub"><span>Choose a facial to start</span></div>'];
+ if(s)st.adds.forEach(k=>rows.push('<div class="row sub"><span>+ '+AO[k][0]+'</span><span>$'+AO[k][1]+'</span></div>'));
+ $('sumRows').innerHTML=rows.join('');$('sumTot').textContent='$'+total();
+ const w=$('sumWhen');if(st.slot){w.classList.add('on');w.innerHTML='<b style="font-weight:500">'+fmtDay(st.slot.start_at)+'</b><br>'+fmtTime(st.slot.start_at)+' · '+dur(mins())}else w.classList.remove('on');
+ const ok=ready();[$('nextB'),$('mbarB'),$('sumB')].forEach(b=>{b.classList.toggle('dis',!ok);b.firstChild.textContent=LABEL[st.step]+' '});
+ $('mbarL').textContent=s?(st.slot?fmtTime(st.slot.start_at)+' · ':'')+s[1]:'Choose a facial';$('mbarT').textContent='$'+total();
+ $('backB').style.visibility=st.step>1?'visible':'hidden'}
+function go(n){st.step=n;d.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',+p.dataset.step===n));
+ [...$('bsteps').children].forEach((x,i)=>{x.classList.toggle('on',i+1===n);x.classList.toggle('done',i+1<n)});
+ $('title').firstChild.textContent=['','Choose your facial.','Pick your time.','Your details.','Hold your time.',st.booked==='ACCEPTED'?'You’re booked.':'Request received.'][n];$('bsteps').style.visibility=n===5?'hidden':'';
+ $('nav').style.display=(n===5||n===1)?'none':'';$('mbar').style.display=n===5?'none':'';$('sum').style.display=n===5?'none':'';
+ if(n===2){if(!st.month){const t=new Date();st.month=new Date(t.getFullYear(),t.getMonth(),1)}r2()}
+ if(n===4)initCard();
+ sum();scrollTo({top:0,behavior:'smooth'})}
+async function next(e){e&&e.preventDefault();if(!ready())return;
+ if(st.step===3){const f=$('fDetails');const bad=[...f.querySelectorAll('input[required]')].find(i=>!i.value.trim()||(i.type==='email'&&!/^\S+@\S+\.\S+$/.test(i.value)));if(bad){$('err3').textContent='Please fill in '+bad.previousElementSibling.textContent.toLowerCase()+'.';bad.focus();return}$('err3').textContent=''}
+ if(st.step===4)return book();go(st.step+1)}
+$('nextB').onclick=next;$('mbarB').onclick=next;$('sumB').onclick=next;$('backB').onclick=()=>go(st.step-1);
+// payment
+let card=null;
+async function initCard(){if(card||st.demo)return;try{const c=await (await fetch('/.netlify/functions/config')).json();
+ await new Promise((res,rej)=>{const sc=d.createElement('script');sc.src='https://web.squarecdn.com/v1/square.js';sc.onload=res;sc.onerror=rej;d.head.appendChild(sc)});
+ const p=window.Square.payments(c.appId,c.locationId);card=await p.card({style:{'.input-container':{borderColor:'#e6ddd3',borderRadius:'6px'},'.input-container.is-focus':{borderColor:'#2b2220'},input:{fontFamily:'sans-serif',color:'#2b2220'}}});$('cardPh').remove();await card.attach('#card-container')}catch(_){$('cardPh').textContent='The card form could not load. Please refresh the page.'}}
+async function book(){const err=$('err4');err.textContent='';if(!$('agree').checked){err.textContent='Please agree to the cancellation policy.';return}
+ const btns=[$('nextB'),$('mbarB'),$('sumB')];btns.forEach(b=>b.classList.add('dis'));
+ try{let token=null;if(!st.demo){if(!card)throw new Error('The card form did not load. Please refresh the page.');const t=await card.tokenize();if(t.status!=='OK')throw new Error('Please check your card details.');token=t.token}
+  const body={service:st.svc,minutes:mins(),start_at:st.slot.start_at,team_member_id:st.slot.team_member_id,version:st.slot.service_variation_version,addons:[...st.adds].map(k=>AO[k][0]),total:total(),
+   customer:{given_name:$('fn').value.trim(),family_name:$('ln').value.trim(),email:$('em').value.trim(),phone:$('ph').value.trim(),note:$('nt').value.trim()},card_token:token};
+  let res={status:'PENDING'};if(!st.demo){const r=await fetch('/.netlify/functions/book',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});res=await r.json();if(!r.ok)throw new Error(res.error||'Something went wrong. Please try again or text Vanessa at (323) 791-2141.')}
+  done(res)}catch(x){err.textContent=x.message||'Something went wrong. Please try again.';sum()}}
+function done(res){st.booked=res.status;const s=svc();$('p5').innerHTML='<div class="done"><div class="tick">✓</div><h2>'+(res.status==='ACCEPTED'?'See you soon, ':'Thank you, ')+$('fn').value.trim()+'.</h2><p class="lead" style="max-width:460px;margin:8px auto 0">'+(res.status==='ACCEPTED'?'A confirmation is on its way to your email.':'Vanessa will confirm your appointment shortly. Watch your email and texts.')+'</p>'
+ +'<div class="appt"><b style="font-weight:500">'+s[1]+'</b>'+(st.adds.size?'<br>+ '+[...st.adds].map(k=>AO[k][0]).join(', '):'')+'<br>'+fmtDay(st.slot.start_at)+' · '+fmtTime(st.slot.start_at)+'<br>13542 Ventura Blvd (Room 5), Sherman Oaks</div>'
+ +'<p style="font-size:15px;margin:0 0 18px"><b style="font-weight:500">Before your visit:</b> please fill out your intake form so Vanessa can plan your facial.</p><div class="acts"><a class="btn btn-solid" href="/intake/">Fill out intake form <span class="arr">&rarr;</span></a><a class="btn btn-line" href="/">Back to VL Skin</a></div></div>';go(5)}
+// deep link
+if(new URLSearchParams(location.search).get('demo')==='1'){st.demo=true;$('demo').classList.add('on')}
+const q=new URLSearchParams(location.search).get('s');if(q&&SV.find(x=>x[0]===q))st.svc=q;
+r1();sum();
+})();
+</script>
 <footer class="ftr">
   <div class="wrap">
     <div class="grid">
