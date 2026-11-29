@@ -79,8 +79,9 @@ def head(title, desc, path, extra=""):
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 <link rel="preload" href="/fonts/Montserrat-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/Inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/vl.css?v=1">
+<link rel="stylesheet" href="/assets/vl.css?v=3">
 {extra}
+<script type="speculationrules">{{"prefetch":[{{"source":"document","where":{{"href_matches":"/*"}},"eagerness":"moderate"}}]}}</script>
 </head>
 """
 
@@ -133,7 +134,7 @@ def footer():
   </div>
 </footer>
 <div class="mbook" id="mbook"><a class="btn btn-solid" href="{BOOK}">Book a facial · New clients $99</a></div>
-<script src="/assets/vl.js?v=1" defer></script>
+<script src="/assets/vl.js?v=2" defer></script>
 </body>
 </html>
 """
@@ -443,6 +444,9 @@ if(t){const s=[...t.children],bars=[...d.getElementById('rvBar').children],c=d.g
  t.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40){go(i+(dx<0?1:-1));auto()}sx=null});
  auto();}
 const y=d.getElementById('yr');if(y)y.textContent=new Date().getFullYear();
+const pf=new Set();const pre=a=>{if(!a||a.origin!==location.origin||pf.has(a.pathname)||a.pathname===location.pathname)return;pf.add(a.pathname);const l=d.createElement('link');l.rel='prefetch';l.href=a.pathname;d.head.appendChild(l)};
+d.addEventListener('mouseover',e=>pre(e.target.closest&&e.target.closest('a[href^="/"]')),{passive:true});
+d.addEventListener('touchstart',e=>pre(e.target.closest&&e.target.closest('a[href^="/"]')),{passive:true});
 })();
 """
 
@@ -471,11 +475,19 @@ def book():
 def book_preview():
     return '<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=/book/"><title>Book | VL Skin</title></head><body><a href="/book/">Book a facial</a></body></html>'
 
+HEADERS = """/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/images/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+"""
+
 def main():
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "publish")
     w = lambda p, s: (os.makedirs(os.path.dirname(os.path.join(out, p)), exist_ok=True), open(os.path.join(out, p), "w").write(s))
     w("index.html", home()); w("contact/index.html", contact()); w("thank-you/index.html", thanks()); w("intake/index.html", intake()); w("intake-complete/index.html", intake_complete()); w("book-preview/index.html", book_preview()); w("book/index.html", book())
-    w("assets/vl.js", JS); w("_redirects", REDIRECTS)
+    w("assets/vl.js", JS); w("_redirects", REDIRECTS); w("_headers", HEADERS)
     w("robots.txt", "User-agent: *\nAllow: /\nSitemap: https://vlskin.la/sitemap.xml\n")
     w("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
       '<url><loc>https://vlskin.la/</loc></url><url><loc>https://vlskin.la/contact</loc></url><url><loc>https://vlskin.la/book/</loc></url></urlset>\n')

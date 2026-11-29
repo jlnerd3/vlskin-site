@@ -19,4 +19,7 @@ if(t){const s=[...t.children],bars=[...d.getElementById('rvBar').children],c=d.g
  t.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40){go(i+(dx<0?1:-1));auto()}sx=null});
  auto();}
 const y=d.getElementById('yr');if(y)y.textContent=new Date().getFullYear();
+const pf=new Set();const pre=a=>{if(!a||a.origin!==location.origin||pf.has(a.pathname)||a.pathname===location.pathname)return;pf.add(a.pathname);const l=d.createElement('link');l.rel='prefetch';l.href=a.pathname;d.head.appendChild(l)};
+d.addEventListener('mouseover',e=>pre(e.target.closest&&e.target.closest('a[href^="/"]')),{passive:true});
+d.addEventListener('touchstart',e=>pre(e.target.closest&&e.target.closest('a[href^="/"]')),{passive:true});
 })();
