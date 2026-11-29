@@ -292,9 +292,10 @@ def about():
     <div class="wrap split">
       <div class="pic frame rise">{img("vlskin-dsc03300", "Portrait of Vanessa, the esthetician behind VL Skin, in her Sherman Oaks studio", "(max-width: 900px) 100vw, 42vw")}</div>
       <div class="txt rise d1">
-        <div class="body"><p class="lead">VL Skin is Vanessa’s studio, and she is the one you see at every appointment.</p>
-        <p>One client at a time, by appointment, in a private room on Ventura Boulevard. Every facial starts with a conversation and a close look at your skin, and nothing is decided before you arrive.</p>
-        <p>You always know what she’s doing and why, and you leave with a plan for your skin at home.</p></div>
+        <div class="body"><p class="lead">Vanessa built VL Skin around one idea: every client gets her full attention.</p>
+        <p>She sees one person at a time, in a private room on Ventura Boulevard, with no one waiting and nothing rushed. The appointment is yours from the moment you sit down.</p>
+        <p>Her facials start with questions. What you use, what has changed, what you want your skin to do. Then she looks closely and builds the treatment around what she finds that day, telling you what she sees and why she is reaching for each product.</p>
+        <p>You leave knowing what was done, what to use at home and when to come back.</p></div>
         <div class="creds"><div><b>California</b>Licensed esthetician</div><div><b>Paul Mitchell</b>Skin honors graduate</div></div>
         <div style="margin-top:36px"><a class="btn btn-solid" href="{BOOK}">Book an appointment {ARR}</a></div>
       </div>
