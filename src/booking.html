@@ -272,4 +272,5 @@ const q=new URLSearchParams(location.search).get('s');if(q&&SV.find(x=>x[0]===q)
 r1();sum();
 if(q&&st.svc){const c=d.querySelector('.bsv.sel');if(c&&innerWidth<900)setTimeout(()=>c.scrollIntoView({block:'center'}),150)}
 })();
+const fmtTel=i=>{if(!i)return;i.setAttribute('maxlength','16');i.setAttribute('placeholder','(555) 555-5555');i.addEventListener('input',()=>{let d=i.value.replace(/\D/g,'');if(d.length>10&&d[0]==='1')d=d.slice(1);d=d.slice(0,10);i.value=d.length<4?d:d.length<7?'('+d.slice(0,3)+') '+d.slice(3):'('+d.slice(0,3)+') '+d.slice(3,6)+'-'+d.slice(6)})};fmtTel(document.getElementById('ph'));
 </script>
