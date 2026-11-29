@@ -57,12 +57,13 @@ export default async (req) => {
   const qa = (Array.isArray(b.answers) ? b.answers : []).slice(0, 40)
     .map(([q, a]) => [clean(q, 200), clean(a, 300).replace(/\s*\n+\s*/g, " / ")]);
   const { review, parts } = formatIntake(qa);
-  const m = doc.match(/(?:\/d\/|[?&]id=)([\w-]{20,})/);
-  const link = m ? "vlskin.la/f/" + m[1] : doc;
-  const when = new Date().toLocaleDateString("en-US", { timeZone: "America/Los_Angeles", month: "short", day: "numeric", year: "numeric" });
-  const head = review.length ? "⚠ REVIEW BEFORE TREATMENT: " + review.join("; ") : "✓ Nothing flagged for review";
-  let value = [head, "", ...parts.map(([l, a]) => l + ": " + a), "", "Submitted " + when + " · Full form: " + link].join("\n");
-  if (value.length > 1000) value = value.slice(0, 990) + "…";
+  // Square shows this one field as a narrow column with no line breaks, so keep it to one
+  // short, readable line: warnings first, then skin type and goal. Full form is in Drive/email.
+  const get = (l) => (parts.find(([k]) => k === l) || [])[1];
+  const bits = [review.length ? "⚠ " + review.join(" · ") : "✓ No warnings"];
+  if (get("Skin type")) bits.push("Skin: " + get("Skin type"));
+  if (get("Wants help with")) bits.push("Goal: " + get("Wants help with").slice(0, 120));
+  const value = bits.join(" · ").slice(0, 1000);
 
   try {
     await ensureDefinitions();

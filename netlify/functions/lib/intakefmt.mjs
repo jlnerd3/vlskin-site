@@ -24,7 +24,7 @@ export function formatIntake(qa) {
     if (m && m[1] === null) continue;
     parts.push([m ? m[1] : q.replace(/\?$/, ""), a]);
     if (m && m[2] && (m[2] === "nonempty" ? !NONE.test(a) : m[2].test(a)))
-      review.push(m[3] + (m[2] === "nonempty" ? " (" + a.slice(0, 80) + ")" : ""));
+      review.push(m[3] + (m[2] === "nonempty" ? ": " + a.slice(0, 60) : ""));
   }
   return { review, parts };
 }
