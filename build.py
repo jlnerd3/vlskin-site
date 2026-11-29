@@ -95,7 +95,7 @@ def header(active, inner=False):
 <header class="{cls}" id="hdr">
   <div class="wrap">
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span></button>
-    <nav aria-label="Main">{nav('/', 'Home', 'home')}{nav(BOOK, 'Book your facial', 'book')}{nav('/contact/', 'Contact', 'contact')}</nav>
+    <nav aria-label="Main">{nav('/', 'Home', 'home')}{nav(BOOK, 'Book your facial', 'book')}{nav('/about/', 'About', 'about')}</nav>
     <a class="logo" href="/" aria-label="VL Skin home"><img class="ll" src="/images/logo-light.png" alt="VL Skin" width="640" height="203"><img class="ld" src="/images/logo-dark.png" alt="" width="640" height="203"></a>
     <div class="hdr-cta"><a class="btn" href="{BOOK}" aria-label="Book a facial"><span class="hide-sm">Book a facial</span><span class="show-sm">Book</span></a></div>
   </div>
@@ -103,7 +103,7 @@ def header(active, inner=False):
 <div class="drawer" id="drawer" aria-hidden="true">
   <a class="big" href="/">Home</a>
   <a class="big" href="{BOOK}">Book your facial</a>
-  <a class="big" href="/contact/">Contact</a>
+  <a class="big" href="/about/">About</a>
   <a class="btn btn-light drawer-book" href="{BOOK}">Book a facial {ARR}</a>
   <div class="meta">{e(ADDR1)}<br>{e(ADDR2)}<br><a href="{PHONE_HREF}">{PHONE}</a> · <a href="mailto:{EMAIL}">{EMAIL}</a></div>
 </div>
@@ -127,7 +127,7 @@ def footer():
       </div>
       <div>
         <h4>Explore</h4>
-        <ul><li><a href="/">Home</a></li><li><a href="/#facials">Facials &amp; pricing</a></li><li><a href="/contact/">Contact</a></li><li><a href="{BOOK}">Book online</a></li></ul>
+        <ul><li><a href="/">Home</a></li><li><a href="/#facials">Facials &amp; pricing</a></li><li><a href="/about/">About</a></li><li><a href="{BOOK}">Book online</a></li></ul>
       </div>
     </div>
     <div class="base"><span>© <span id="yr">2026</span> VL Skin · Sherman Oaks, Los Angeles</span><span>California licensed esthetician</span></div>
@@ -280,15 +280,31 @@ FORM = """<div class="contact-form rise d1"><h2 class="h2" style="font-size:clam
   <p class="note">Ready to book? <a href="BOOK">Choose a time online</a> — it's the fastest way in.</p>
 </form></div>""".replace("ARR", ARR).replace("BOOK", BOOK)
 
-def contact():
-    d = "Contact VL Skin in Sherman Oaks. Questions about facials or your skin? Send Vanessa a message, call (323) 791-2141 or book online."
-    return head("Contact | VL Skin by Vanessa", d, "/contact/") + "<body>\n" + header("contact", inner=True) + f"""
+def about():
+    d = "Meet Vanessa, the California licensed esthetician behind VL Skin in Sherman Oaks. Text, call, email or send her a message."
+    return head("About Vanessa | VL Skin in Sherman Oaks", d, "/about/") + "<body>\n" + header("about", inner=True) + f"""
 <main id="main">
   <div class="wrap page-head">
+    <div class="eyebrow">About</div>
+    <h1 class="rise">Meet <em>Vanessa.</em></h1>
+  </div>
+  <section class="sec vanessa about-v" aria-label="About Vanessa" style="padding-top:0">
+    <div class="wrap split">
+      <div class="pic frame rise">{img("vlskin-dsc03300", "Portrait of Vanessa, the esthetician behind VL Skin, in her Sherman Oaks studio", "(max-width: 900px) 100vw, 42vw")}</div>
+      <div class="txt rise d1">
+        <div class="body"><p class="lead">VL Skin is Vanessa’s studio, and she is the one you see at every appointment.</p>
+        <p>One client at a time, by appointment, in a private room on Ventura Boulevard. Every facial starts with a conversation and a close look at your skin, and nothing is decided before you arrive.</p>
+        <p>You always know what she’s doing and why, and you leave with a plan for your skin at home.</p></div>
+        <div class="creds"><div><b>California</b>Licensed esthetician</div><div><b>Paul Mitchell</b>Skin honors graduate</div></div>
+        <div style="margin-top:36px"><a class="btn btn-solid" href="{BOOK}">Book an appointment {ARR}</a></div>
+      </div>
+    </div>
+  </section>
+  <div class="wrap page-head" id="contact" style="padding-top:0">
     <div class="eyebrow">Contact</div>
-    <h1 class="rise">Reach Vanessa <em>directly.</em></h1>
+    <h2 class="h2 rise" style="font-size:clamp(44px,6vw,88px);line-height:.98">Reach Vanessa <em>directly.</em></h2>
     <p class="body" style="margin-top:28px;font-size:19px">Texts, emails and messages go straight to her.</p>
-    <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:30px"><a class="btn btn-solid" href="{BOOK}">Book an appointment {ARR}</a><a class="btn btn-line" href="sms:+13237912141">Text Vanessa</a></div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:30px"><a class="btn btn-line" href="sms:+13237912141">Text Vanessa</a><a class="btn btn-line" href="mailto:{EMAIL}">Email</a></div>
   </div>
   <div class="wrap contact-grid">
     <div class="contact-info rise">
@@ -454,11 +470,13 @@ d.addEventListener('touchstart',e=>pre(e.target.closest&&e.target.closest('a[hre
 })();
 """
 
-REDIRECTS = """/book-new*  /book/  301!
+REDIRECTS = """/contact/  /about/#contact  301!
+/contact  /about/#contact  301!
+/book-new*  /book/  301!
 /book-preview*  https://book.squareup.com/appointments/bj9b3g5pm6ix2a/location/LF4TMKNX3GC0X/services  302!
 /home  /  301
 /home-*  /  301
-/contact-1  /contact  301
+/contact-1  /about/#contact  301
 /services-store*  /#facials  301
 /facials  /#facials  301
 /new-page-1  /  301
@@ -590,11 +608,11 @@ HEADERS = """/*
 def main():
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "publish")
     w = lambda p, s: (os.makedirs(os.path.dirname(os.path.join(out, p)), exist_ok=True), open(os.path.join(out, p), "w").write(s))
-    w("index.html", home()); w("contact/index.html", contact()); w("thank-you/index.html", thanks()); w("intake/index.html", intake()); w("intake-complete/index.html", intake_complete()); w("book/index.html", book_new()); 
+    w("index.html", home()); w("about/index.html", about()); w("thank-you/index.html", thanks()); w("intake/index.html", intake()); w("intake-complete/index.html", intake_complete()); w("book/index.html", book_new()); 
     w("assets/vl.js", JS); w("_redirects", REDIRECTS); w("_headers", HEADERS)
     w("robots.txt", "User-agent: *\nAllow: /\nSitemap: https://vlskin.la/sitemap.xml\n")
     w("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-      '<url><loc>https://vlskin.la/</loc></url><url><loc>https://vlskin.la/contact/</loc></url><url><loc>https://vlskin.la/book/</loc></url></urlset>\n')
+      '<url><loc>https://vlskin.la/</loc></url><url><loc>https://vlskin.la/about/</loc></url><url><loc>https://vlskin.la/book/</loc></url></urlset>\n')
     w("404.html", head("Page not found | VL Skin", DESC, "/404", '<meta name="robots" content="noindex">') + "<body>\n" + header("", inner=True) +
       f'<main id="main"><div class="wrap page-head" style="padding-bottom:160px"><div class="eyebrow">404</div><h1>This page has <em>moved.</em></h1>'
       f'<div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:36px"><a class="btn btn-solid" href="/">Go home {ARR}</a><a class="btn btn-line" href="{BOOK}">Book a facial</a></div></div></main>' + footer())
