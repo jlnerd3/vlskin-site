@@ -4,6 +4,8 @@ import { json, sq, variation, idem, LOCATION_ID } from "./lib/square.mjs";
 
 const ID = /^[A-Z0-9]{10,40}$/;
 const DEPOSIT = 2500; // cents
+// Deposit switched off for now (Nov 28): bookings go through with no card. Set to true to require it again.
+const DEPOSIT_ON = false;
 const clean = (s, n = 200) => String(s || "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, n);
 
 function phoneE164(p) {
@@ -20,7 +22,7 @@ export default async (req) => {
   const c = b.customer || {};
   const email = clean(c.email, 120).toLowerCase();
   const phone = phoneE164(c.phone);
-  if (!ID.test(b.service || "") || !b.start_at || isNaN(Date.parse(b.start_at)) || !b.card_token)
+  if (!ID.test(b.service || "") || !b.start_at || isNaN(Date.parse(b.start_at)) || (DEPOSIT_ON && !b.card_token))
     return json({ error: "Something was missing. Please go back and try again." }, 400);
   if (!clean(c.given_name) || !clean(c.family_name) || !/^\S+@\S+\.\S+$/.test(email) || !phone)
     return json({ error: "Please check your name, email and phone number." }, 400);
@@ -54,6 +56,7 @@ export default async (req) => {
 
     // 2. Deposit.
     const when = new Date(b.start_at).toLocaleString("en-US", { timeZone: "America/Los_Angeles", dateStyle: "medium", timeStyle: "short" });
+    if (DEPOSIT_ON) {
     const p = await sq("/v2/payments", {
       method: "POST",
       body: {
@@ -67,12 +70,13 @@ export default async (req) => {
       },
     });
     payment = p.payment;
+    }
 
     // 3. Booking.
     const addons = Array.isArray(b.addons) ? b.addons.map((x) => clean(x, 40)).filter(Boolean).slice(0, 5) : [];
     const note = [
       addons.length ? "Add-ons: " + addons.join(", ") : "",
-      "$25 deposit paid online (payment " + payment.id + ")",
+      payment ? "$25 deposit paid online (payment " + payment.id + ")" : "Booked online at vlskin.la (no deposit)",
       clean(c.note, 400) ? "Client note: " + clean(c.note, 400) : "",
     ].filter(Boolean).join("\n");
     const seg = { service_variation_id: v.id, service_variation_version: b.version || v.version };

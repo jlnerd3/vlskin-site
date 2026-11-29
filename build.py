@@ -572,7 +572,7 @@ def book_preview():
 
 def book_new():
     body = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "src", "booking.html"), encoding="utf-8").read()
-    return head("Book your facial | VL Skin", "Choose your facial with Vanessa in Sherman Oaks, pick a time and hold it with a $25 deposit. First facial $99.", "/book/") + "<body>\n" + header("book", inner=True) + body + footer()
+    return head("Book your facial | VL Skin", "Choose your facial with Vanessa in Sherman Oaks, and pick a time online. First facial $99.", "/book/") + "<body>\n" + header("book", inner=True) + body + footer()
 
 HEADERS = """/*
   X-Content-Type-Options: nosniff

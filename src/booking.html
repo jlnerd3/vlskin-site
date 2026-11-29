@@ -225,7 +225,8 @@ $('slots').addEventListener('click',async e=>{const b=e.target.closest('button')
 $('prevM').onclick=()=>{st.month=new Date(st.month.getFullYear(),st.month.getMonth()-1,1);st.day=null;r2()};
 $('nextM').onclick=()=>{st.month=new Date(st.month.getFullYear(),st.month.getMonth()+1,1);st.day=null;r2()};
 // summary + nav
-const LABEL={1:'Choose a time',2:'Continue',3:'Continue to deposit',4:'Book appointment · $25 deposit'};
+const PAY=false; // deposit off for now; set true to take the $25 deposit again
+const LABEL=PAY?{1:'Choose a time',2:'Continue',3:'Continue to deposit',4:'Book appointment · $25 deposit'}:{1:'Choose a time',2:'Continue',3:'Review & book',4:'Book appointment'};
 function ready(){if(st.step===1)return !!st.svc;if(st.step===2)return !!st.slot;if(st.step===3)return true;if(st.step===4)return true;return false}
 function sum(){const s=svc();let rows=s?['<div class="row"><span>'+s[1]+'</span><span>$'+s[2]+'</span></div>']:['<div class="row sub"><span>Choose a facial to start</span></div>'];
  if(s)st.adds.forEach(k=>rows.push('<div class="row sub"><span>+ '+AO[k][0]+'</span><span>$'+AO[k][1]+'</span></div>'));
@@ -236,7 +237,7 @@ function sum(){const s=svc();let rows=s?['<div class="row"><span>'+s[1]+'</span>
  $('backB').style.visibility=st.step>1?'visible':'hidden'}
 function go(n){st.step=n;d.body.classList.toggle('bdone',n===5);d.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',+p.dataset.step===n));
  [...$('bsteps').children].forEach((x,i)=>{x.classList.toggle('on',i+1===n);x.classList.toggle('done',i+1<n)});
- $('title').firstChild.textContent=['','Choose your facial.','Pick your time.','Your details.','Hold your time.',st.booked==='ACCEPTED'?'You’re booked.':'Request received.'][n];$('bsteps').style.visibility=n===5?'hidden':'';
+ $('title').firstChild.textContent=['','Choose your facial.','Pick your time.','Your details.',PAY?'Hold your time.':'Confirm your booking.',st.booked==='ACCEPTED'?'You’re booked.':'Request received.'][n];$('bsteps').style.visibility=n===5?'hidden':'';
  $('nav').style.display=(n===5||n===1)?'none':'';$('mbar').style.display=n===5?'none':'';$('sum').style.display=n===5?'none':'';
  if(n===2){if(!st.month){const t=new Date();st.month=new Date(t.getFullYear(),t.getMonth(),1)}r2()}
  if(n===4)initCard();
@@ -247,12 +248,12 @@ async function next(e){e&&e.preventDefault();if(!ready())return;
 $('nextB').onclick=next;$('mbarB').onclick=next;$('sumB').onclick=next;$('backB').onclick=()=>go(st.step-1);
 // payment
 let card=null;
-async function initCard(){if(card||st.demo)return;try{const c=await (await fetch('/.netlify/functions/config')).json();
+async function initCard(){if(card||st.demo||!PAY)return;try{const c=await (await fetch('/.netlify/functions/config')).json();
  await new Promise((res,rej)=>{const sc=d.createElement('script');sc.src='https://web.squarecdn.com/v1/square.js';sc.onload=res;sc.onerror=rej;d.head.appendChild(sc)});
  const p=window.Square.payments(c.appId,c.locationId);card=await p.card({style:{'.input-container':{borderColor:'#e6ddd3',borderRadius:'6px'},'.input-container.is-focus':{borderColor:'#2b2220'},input:{fontFamily:'sans-serif',color:'#2b2220'}}});$('cardPh').remove();await card.attach('#card-container')}catch(_){$('cardPh').textContent='The card form could not load. Please refresh the page.'}}
 async function book(){const err=$('err4');err.textContent='';if(!$('agree').checked){err.textContent='Please agree to the cancellation policy.';return}
  const btns=[$('nextB'),$('mbarB'),$('sumB')];btns.forEach(b=>b.classList.add('dis'));
- try{let token=null;if(!st.demo){if(!card)throw new Error('The card form did not load. Please refresh the page.');const t=await card.tokenize();if(t.status!=='OK')throw new Error('Please check your card details.');token=t.token}
+ try{let token=null;if(!st.demo&&PAY){if(!card)throw new Error('The card form did not load. Please refresh the page.');const t=await card.tokenize();if(t.status!=='OK')throw new Error('Please check your card details.');token=t.token}
   const body={service:st.svc,minutes:mins(),start_at:st.slot.start_at,team_member_id:st.slot.team_member_id,version:st.slot.service_variation_version,addons:[...st.adds].map(k=>AO[k][0]),total:total(),
    customer:{given_name:$('fn').value.trim(),family_name:$('ln').value.trim(),email:$('em').value.trim(),phone:$('ph').value.trim(),note:$('nt').value.trim()},card_token:token};
   let res={status:'PENDING'};if(!st.demo){const r=await fetch('/.netlify/functions/book',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});res=await r.json();if(!r.ok)throw new Error(res.error||'Something went wrong. Please try again or text Vanessa at (323) 791-2141.')}
@@ -261,6 +262,7 @@ function done(res){st.booked=res.status;const s=svc();$('p5').innerHTML='<div cl
  +'<div class="appt"><b style="font-weight:500">'+s[1]+'</b>'+(st.adds.size?'<br>+ '+[...st.adds].map(k=>AO[k][0]).join(', '):'')+'<br>'+fmtDay(st.slot.start_at)+' · '+fmtTime(st.slot.start_at)+'<br>13542 Ventura Blvd (Room 5), Sherman Oaks</div>'
  +'<p style="font-size:15px;margin:0 0 18px"><b style="font-weight:500">Before your visit:</b> please fill out your intake form so Vanessa can plan your facial.</p><div class="acts"><a class="btn btn-solid" href="/intake/">Fill out intake form <span class="arr">&rarr;</span></a><a class="btn btn-line" href="/">Back to VL Skin</a></div></div>';go(5)}
 // deep link
+if(!PAY){$('p4').querySelector('.lead').textContent='Review your appointment and book. Payment is collected at your visit.';$('card-container').closest('.fld').style.display='none';$('p4').querySelector('.policy').innerHTML='<b style="color:var(--ink)">Cancellation policy.</b> Please give at least 24 hours\' notice to cancel or move your appointment.';d.querySelector('.sum .dep').textContent='Nothing is charged today. Payment is at your visit.';$('bsteps').children[3].querySelector('i').textContent='Confirm'}
 if(new URLSearchParams(location.search).get('demo')==='1'){st.demo=true;$('demo').classList.add('on')}
 const q=new URLSearchParams(location.search).get('s');if(q&&SV.find(x=>x[0]===q))st.svc=q;
 r1();sum();
