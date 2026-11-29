@@ -20,7 +20,6 @@ export default async (req) => {
     const q = new URLSearchParams({
       client_id: process.env.SQUARE_APP_ID,
       scope: SCOPES.join(" "),
-      session: "false",
       state: sign(String(Date.now())),
     });
     return Response.redirect(API + "/oauth2/authorize?" + q, 302);
