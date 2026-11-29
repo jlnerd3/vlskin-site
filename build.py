@@ -80,7 +80,7 @@ def head(title, desc, path, extra=""):
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 <link rel="preload" href="/fonts/Montserrat-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/Inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/vl.css?v=8">
+<link rel="stylesheet" href="/assets/vl.css?v=9">
 {extra}
 <script type="speculationrules">{{"prefetch":[{{"source":"document","where":{{"href_matches":"/*"}},"eagerness":"moderate"}}]}}</script>
 </head>
@@ -226,14 +226,14 @@ def home():
   <section class="sec statement bone" aria-label="Between visits">
     <div class="wrap rise">
       <div class="eyebrow">Between visits</div>
-      <p class="big">Vanessa’s care doesn’t end when the facial does.</p>
-      <div class="body" style="margin:34px auto 0;text-align:center;max-width:520px"><p>Vanessa sends you home knowing what to use, how to use it and when to come back, so each visit picks up where the last one left off.</p></div>
+      <p class="big">The care doesn’t end when the facial does.</p>
+      <div class="body" style="margin:34px auto 0;text-align:center;max-width:520px"><p>You go home knowing what to use, how to use it and when to come back, so each visit picks up where the last one left off.</p></div>
     </div>
   </section>
 
   <section class="sec between" aria-label="Results">
     <div class="wrap split">
-      <div class="pic frame rise">{img("vlskin-dsc03254", "Vanessa at work in her studio, with a client resting under a warm lamp", "100vw")}</div>
+      <div class="pic frame rise">{img("vlskin-dsc03300", "Portrait of Vanessa in her Sherman Oaks studio", "100vw")}</div>
       <div class="ig-band rise">
         <div class="eyebrow">On Instagram</div>
         <h2 class="h2">Healthy skin. <em>Real results.</em></h2>
