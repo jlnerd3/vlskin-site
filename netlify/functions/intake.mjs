@@ -53,7 +53,7 @@ export default async (req, context) => {
   }
   const block = `INTAKE FORM (${when}, vlskin.la) ` +
     (review.length ? "⚠ REVIEW BEFORE TREATMENT: " + review.join("; ") + ". " : "Nothing flagged for review. ") +
-    "ANSWERS ▸ " + parts.join(" ▸ ");;
+    "ANSWERS ▸ " + parts.join(" ▸ ");
 
   try {
     const found = await sq("/v2/customers/search", {
