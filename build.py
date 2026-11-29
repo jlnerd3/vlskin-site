@@ -523,7 +523,8 @@ d.addEventListener('touchstart',e=>pre(e.target.closest&&e.target.closest('a[hre
 })();
 """
 
-REDIRECTS = """/contact/  /about/#contact  301!
+REDIRECTS = """/f/:id  https://docs.google.com/document/d/:id/edit  302!
+/contact/  /about/#contact  301!
 /contact  /about/#contact  301!
 /book-new*  /book/  301!
 /book-preview*  https://book.squareup.com/appointments/bj9b3g5pm6ix2a/location/LF4TMKNX3GC0X/services  302!

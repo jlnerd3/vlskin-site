@@ -6,9 +6,9 @@ import crypto from "node:crypto";
 import { json, sq, idem } from "./lib/square.mjs";
 
 const STR = "https://developer-production-s.squarecdn.com/schemas/v1/common.json#squareup.common.String";
+// One field (Square's dashboard shows only one custom field here): warnings first, then a short link.
 const FIELDS = [
-  { key: "intake_form", name: "Intake form", description: "Link to the client's full intake form (Google Doc)" },
-  { key: "intake_review", name: "Review before treatment", description: "Warnings from the client's latest intake form" },
+  { key: "intake_form", name: "Intake form", description: "Warnings + link to the client's full intake form (Google Doc)" },
 ];
 const clean = (s, n) => String(s || "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, n);
 function phoneE164(p) {
@@ -53,7 +53,10 @@ export default async (req) => {
   const doc = clean(b.doc_url, 300);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !/^https:\/\/docs\.google\.com\//.test(doc))
     return json({ error: "bad request" }, 400);
-  const review = clean(b.review, 900) || "Nothing flagged";
+  const review = clean(b.review, 700);
+  const m = doc.match(/(?:\/d\/|[?&]id=)([\w-]{20,})/);
+  const link = m ? "vlskin.la/f/" + m[1] : doc;
+  const value = (review ? "⚠ REVIEW: " + review : "✓ Nothing flagged") + " — Full form: " + link;
 
   try {
     await ensureDefinitions();
@@ -75,12 +78,10 @@ export default async (req) => {
       });
       id = made.customer.id;
     }
-    for (const [key, value] of [["intake_form", doc], ["intake_review", review]]) {
-      await sq(`/v2/customers/${id}/custom-attributes/${key}`, {
-        method: "POST",
-        body: { custom_attribute: { value }, idempotency_key: idem() },
-      });
-    }
+    await sq(`/v2/customers/${id}/custom-attributes/intake_form`, {
+      method: "POST",
+      body: { custom_attribute: { value: value.slice(0, 1000) }, idempotency_key: idem() },
+    });
     return json({ ok: true, customer: id });
   } catch (e) {
     if (e.message === "NOT_CONNECTED") return json({ error: "not connected" }, 503);
