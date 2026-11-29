@@ -484,47 +484,6 @@ def book():
 def book_preview():
     return '<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=/book/"><title>Book | VL Skin</title></head><body><a href="/book/">Book a facial</a></body></html>'
 
-def booking_test():
-    style = """<style>
-html,body{height:100%}
-body{display:flex;flex-direction:column;overflow:hidden;background:var(--cream)}
-main{flex:1;display:flex;flex-direction:column;min-height:0;padding-top:84px}
-.bk-head{padding:clamp(22px,3vw,40px) 0 clamp(18px,2.2vw,28px)}
-.bk-head .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
-.bk-head h1{font-size:clamp(30px,3.4vw,46px);line-height:1.05;margin:10px 0 0}
-.bk-notes{display:flex;gap:22px;flex-wrap:wrap;font-size:13px;color:var(--muted);letter-spacing:.02em}
-.bk-notes span{display:flex;align-items:center;gap:8px}
-.bk-notes span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--brass)}
-.bk-notes a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-.bk-frame{flex:1;min-height:0;padding-bottom:clamp(16px,2.5vw,36px)}
-.bk-frame .wrap{height:100%}
-.bk-card{height:100%;background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;box-shadow:0 24px 60px -36px rgba(43,31,29,.35)}
-.bk-card iframe{display:block;width:100%;height:calc(100% + 64px);margin-top:-64px;border:0}
-@media (max-width:900px){
- main{padding-top:72px}
- .bk-head{padding:18px 0 14px}
- .bk-head h1{font-size:28px;margin-top:6px}
- .bk-head .eyebrow{display:none}
- .bk-notes{gap:6px 16px;font-size:12px}
- .bk-frame{padding-bottom:0}
- .bk-frame .wrap{padding:0}
- .bk-card{border-radius:0;border-left:0;border-right:0;box-shadow:none}
-}
-#mbook,footer{display:none!important}
-</style>"""
-    return head("Book your facial | VL Skin", "Book your facial with Vanessa.", "/booking-test/", extra='<meta name="robots" content="noindex">' + style) + "<body>\n" + header("book", inner=True) + f"""
-<main id="main">
-  <div class="bk-head"><div class="wrap">
-    <div><div class="eyebrow">Online booking</div><h1>Book your facial.</h1></div>
-    <div class="bk-notes"><span>$25 deposit holds your time</span><span>New clients: <a href="/intake/">intake form</a></span><span>Questions? <a href="sms:+13237912141">Text Vanessa</a></span></div>
-  </div></div>
-  <div class="bk-frame"><div class="wrap"><div class="bk-card">
-    <iframe id="bookframe" title="Book an appointment with Vanessa" src="{SQ}"></iframe>
-  </div></div></div>
-</main>
-<script>(()=>{{const s=new URLSearchParams(location.search).get('s');if(s&&/^[A-Z0-9]{{10,40}}$/.test(s))document.getElementById('bookframe').src='{SQ}/'+s}})()</script>
-</body></html>"""
-
 HEADERS = """/fonts/*
   Cache-Control: public, max-age=31536000, immutable
 /assets/*
@@ -536,7 +495,7 @@ HEADERS = """/fonts/*
 def main():
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "publish")
     w = lambda p, s: (os.makedirs(os.path.dirname(os.path.join(out, p)), exist_ok=True), open(os.path.join(out, p), "w").write(s))
-    w("index.html", home()); w("contact/index.html", contact()); w("thank-you/index.html", thanks()); w("intake/index.html", intake()); w("intake-complete/index.html", intake_complete()); w("booking-test/index.html", booking_test()); 
+    w("index.html", home()); w("contact/index.html", contact()); w("thank-you/index.html", thanks()); w("intake/index.html", intake()); w("intake-complete/index.html", intake_complete()); 
     w("assets/vl.js", JS); w("_redirects", REDIRECTS); w("_headers", HEADERS)
     w("robots.txt", "User-agent: *\nAllow: /\nSitemap: https://vlskin.la/sitemap.xml\n")
     w("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
