@@ -80,7 +80,7 @@ def head(title, desc, path, extra=""):
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 <link rel="preload" href="/fonts/Montserrat-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/Inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/vl.css?v=9">
+<link rel="stylesheet" href="/assets/vl.css?v=10">
 {extra}
 <script type="speculationrules">{{"prefetch":[{{"source":"document","where":{{"href_matches":"/*"}},"eagerness":"moderate"}}]}}</script>
 </head>
@@ -95,15 +95,15 @@ def header(active, inner=False):
 <header class="{cls}" id="hdr">
   <div class="wrap">
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span></button>
-    <nav aria-label="Main">{nav('/', 'Home', 'home')}{nav(BOOK, 'Book your facial', 'book')}{nav('/contact', 'Contact', 'contact')}</nav>
+    <nav aria-label="Main">{nav('/', 'Home', 'home')}{nav(BOOK, 'Book your facial', 'book')}{nav('/contact/', 'Contact', 'contact')}</nav>
     <a class="logo" href="/" aria-label="VL Skin home"><img class="ll" src="/images/logo-light.png" alt="VL Skin" width="640" height="203"><img class="ld" src="/images/logo-dark.png" alt="" width="640" height="203"></a>
-    <div class="hdr-cta"><a class="btn" href="{BOOK}"><span class="hide-sm">Book a facial</span><span class="show-sm">Book</span></a></div>
+    <div class="hdr-cta"><a class="btn" href="{BOOK}" aria-label="Book a facial"><span class="hide-sm">Book a facial</span><span class="show-sm">Book</span></a></div>
   </div>
 </header>
 <div class="drawer" id="drawer" aria-hidden="true">
   <a class="big" href="/">Home</a>
   <a class="big" href="{BOOK}">Book your facial</a>
-  <a class="big" href="/contact">Contact</a>
+  <a class="big" href="/contact/">Contact</a>
   <a class="btn btn-light drawer-book" href="{BOOK}">Book a facial {ARR}</a>
   <div class="meta">{e(ADDR1)}<br>{e(ADDR2)}<br><a href="{PHONE_HREF}">{PHONE}</a> · <a href="mailto:{EMAIL}">{EMAIL}</a></div>
 </div>
@@ -127,7 +127,7 @@ def footer():
       </div>
       <div>
         <h4>Explore</h4>
-        <ul><li><a href="/">Home</a></li><li><a href="/#facials">Facials &amp; pricing</a></li><li><a href="/contact">Contact</a></li><li><a href="{BOOK}">Book online</a></li></ul>
+        <ul><li><a href="/">Home</a></li><li><a href="/#facials">Facials &amp; pricing</a></li><li><a href="/contact/">Contact</a></li><li><a href="{BOOK}">Book online</a></li></ul>
       </div>
     </div>
     <div class="base"><span>© <span id="yr">2026</span> VL Skin · Sherman Oaks, Los Angeles</span><span>California licensed esthetician</span></div>
@@ -195,7 +195,7 @@ def home():
         <div class="eyebrow">New clients</div>
         <h2 class="h2" id="visit-h">Your <em>first</em> visit.</h2>
         <div class="body"><p class="lead">Not sure which facial to choose? Start here.</p><p>The first appointment is about learning your skin, so every visit after it builds on what Vanessa finds.</p></div>
-        <div class="price-card"><span class="num">$99</span><span class="what"><b>First-time client special</b>60 minutes</span></div>
+        <div class="price-card"><span class="num">$99</span><span class="what"><b>First-time client special</b>1 hr 5 min</span></div>
         <a class="btn btn-solid" href="{BOOK}">Book your first visit {ARR}</a>
       </div>
       <div class="steps rise d1"><ol>{steps}</ol></div>
@@ -282,7 +282,7 @@ FORM = """<div class="contact-form rise d1"><h2 class="h2" style="font-size:clam
 
 def contact():
     d = "Contact VL Skin in Sherman Oaks. Questions about facials or your skin? Send Vanessa a message, call (323) 791-2141 or book online."
-    return head("Contact | VL Skin by Vanessa", d, "/contact") + "<body>\n" + header("contact", inner=True) + f"""
+    return head("Contact | VL Skin by Vanessa", d, "/contact/") + "<body>\n" + header("contact", inner=True) + f"""
 <main id="main">
   <div class="wrap page-head">
     <div class="eyebrow">Contact</div>
@@ -390,7 +390,7 @@ INTAKE_FORM = INTAKE_FORM.replace("{ARR}", ARR)
 
 def intake():
     d = "New client intake for VL Skin. A few questions about your skin before your first facial."
-    return head("Client intake | VL Skin by Vanessa", d, "/intake", '<meta name="robots" content="noindex">') + "<body>\n" + header("", inner=True) + f"""
+    return head("Client intake | VL Skin by Vanessa", d, "/intake/", '<meta name="robots" content="noindex">') + "<body>\n" + header("", inner=True) + f"""
 <main id="main">
   <div class="wrap page-head" style="padding-bottom:0">
     <div class="eyebrow">New clients</div>
@@ -484,7 +484,12 @@ def book():
 def book_preview():
     return '<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=/book/"><title>Book | VL Skin</title></head><body><a href="/book/">Book a facial</a></body></html>'
 
-HEADERS = """/fonts/*
+HEADERS = """/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+/fonts/*
   Cache-Control: public, max-age=31536000, immutable
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
@@ -499,8 +504,8 @@ def main():
     w("assets/vl.js", JS); w("_redirects", REDIRECTS); w("_headers", HEADERS)
     w("robots.txt", "User-agent: *\nAllow: /\nSitemap: https://vlskin.la/sitemap.xml\n")
     w("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-      '<url><loc>https://vlskin.la/</loc></url><url><loc>https://vlskin.la/contact</loc></url></urlset>\n')
-    w("404.html", head("Page not found | VL Skin", DESC, "/404") + "<body>\n" + header("", inner=True) +
+      '<url><loc>https://vlskin.la/</loc></url><url><loc>https://vlskin.la/contact/</loc></url></urlset>\n')
+    w("404.html", head("Page not found | VL Skin", DESC, "/404", '<meta name="robots" content="noindex">') + "<body>\n" + header("", inner=True) +
       f'<main id="main"><div class="wrap page-head" style="padding-bottom:160px"><div class="eyebrow">404</div><h1>This page has <em>moved.</em></h1>'
       f'<div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:36px"><a class="btn btn-solid" href="/">Go home {ARR}</a><a class="btn btn-line" href="{BOOK}">Book a facial</a></div></div></main>' + footer())
     print("built")
