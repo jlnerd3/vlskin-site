@@ -1,9 +1,10 @@
 // Called by Vanessa's Google Apps Script right after it builds a client's intake Doc.
 // Puts two fields on the client's Square profile: "Intake form" (link to the Doc) and
 // "Review before treatment" (the warnings). Protected by a shared key (env INTAKE_KEY).
-// POST { email, given_name, family_name, phone, doc_url, review }   header: x-intake-key
+// POST { email, given_name, family_name, phone, doc_url, answers: [[question, answer], ...] }   header: x-intake-key
 import crypto from "node:crypto";
 import { json, sq, idem } from "./lib/square.mjs";
+import { formatIntake } from "./lib/intakefmt.mjs";
 
 const STR = "https://developer-production-s.squarecdn.com/schemas/v1/common.json#squareup.common.String";
 // One field (Square's dashboard shows only one custom field here): warnings first, then a short link.
@@ -49,18 +50,19 @@ export default async (req) => {
   if (!keyOk(req.headers.get("x-intake-key"))) return json({ error: "forbidden" }, 403);
   let b;
   try { b = await req.json(); } catch { return json({ error: "bad request" }, 400); }
-  if (b.list_definitions) {
-    try { return json(await sq("/v2/customers/custom-attribute-definitions?limit=100")); }
-    catch (e) { return json({ error: String(e.message) }, 502); }
-  }
   const email = clean(b.email, 120).toLowerCase();
   const doc = clean(b.doc_url, 300);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !/^https:\/\/docs\.google\.com\//.test(doc))
     return json({ error: "bad request" }, 400);
-  const review = clean(b.review, 700);
+  const qa = (Array.isArray(b.answers) ? b.answers : []).slice(0, 40)
+    .map(([q, a]) => [clean(q, 200), clean(a, 300).replace(/\s*\n+\s*/g, " / ")]);
+  const { review, parts } = formatIntake(qa);
   const m = doc.match(/(?:\/d\/|[?&]id=)([\w-]{20,})/);
   const link = m ? "vlskin.la/f/" + m[1] : doc;
-  const value = (review ? "⚠ REVIEW: " + review : "✓ Nothing flagged") + " — Full form: " + link;
+  const when = new Date().toLocaleDateString("en-US", { timeZone: "America/Los_Angeles", month: "short", day: "numeric", year: "numeric" });
+  const head = review.length ? "⚠ REVIEW BEFORE TREATMENT: " + review.join("; ") : "✓ Nothing flagged for review";
+  let value = [head, "", ...parts.map(([l, a]) => l + ": " + a), "", "Submitted " + when + " · Full form: " + link].join("\n");
+  if (value.length > 1000) value = value.slice(0, 990) + "…";
 
   try {
     await ensureDefinitions();
@@ -84,7 +86,7 @@ export default async (req) => {
     }
     await sq(`/v2/customers/${id}/custom-attributes/intake_form`, {
       method: "POST",
-      body: { custom_attribute: { value: value.slice(0, 1000) }, idempotency_key: idem() },
+      body: { custom_attribute: { value }, idempotency_key: idem() },
     });
     return json({ ok: true, customer: id });
   } catch (e) {
