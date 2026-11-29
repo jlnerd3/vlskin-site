@@ -209,7 +209,7 @@ $('p1').addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&(e.tar
 async function loadMonth(){const m=st.month,y=m.getFullYear(),mo=m.getMonth();const key=y+'-'+mo+'-'+st.svc+'-'+mins();if(st.avail[key])return st.avail[key];
  $('slots').innerHTML='';$('slotsH').textContent='Loading times…';
  const start=new Date(y,mo,1),end=new Date(y,mo+1,0);let slots=null;
- if(!st.demo){try{const r=await fetch('/.netlify/functions/availability?service='+st.svc+'&start='+ymd(start)+'&end='+ymd(end)+'&extra='+(mins()-svc()[3]));if(!r.ok)throw 0;const j=await r.json();slots=j.slots}catch(_){st.down=true;return {}}}
+ if(!st.demo){try{const r=await fetch('/.netlify/functions/availability?service='+st.svc+'&start='+ymd(start)+'&end='+ymd(end)+'&addons='+[...st.adds].join(',')+'&extra='+(mins()-svc()[3]));if(!r.ok)throw 0;const j=await r.json();slots=j.slots}catch(_){st.down=true;return {}}}
  if(st.demo){slots=[];const now=new Date();for(let dd=1;dd<=end.getDate();dd++){const day=new Date(y,mo,dd);const w=day.getDay();if(w===0||w===1||day<now)continue;for(let h=10;h<17;h++)for(const mm of[0,30]){if((dd*7+h+mm)%5===0)continue;const t=new Date(Date.UTC(y,mo,dd,h+8,mm));slots.push({start_at:t.toISOString()})}}}
  if(!slots)return {};const byDay={};slots.forEach(s=>{const k=ymd(s.start_at);(byDay[k]=byDay[k]||[]).push(s)});st.avail[key]=byDay;return byDay}
 async function r2(){const m=st.month,y=m.getFullYear(),mo=m.getMonth();$('monthL').textContent=m.toLocaleDateString('en-US',{month:'long',year:'numeric'});
@@ -255,7 +255,7 @@ async function initCard(){if(card||st.demo||!PAY)return;try{const c=await (await
 async function book(){const err=$('err4');err.textContent='';if(!$('agree').checked){err.textContent='Please agree to the cancellation policy.';return}
  const btns=[$('nextB'),$('mbarB'),$('sumB')];btns.forEach(b=>b.classList.add('dis'));
  try{let token=null;if(!st.demo&&PAY){if(!card)throw new Error('The card form did not load. Please refresh the page.');const t=await card.tokenize();if(t.status!=='OK')throw new Error('Please check your card details.');token=t.token}
-  const body={service:st.svc,minutes:mins(),start_at:st.slot.start_at,team_member_id:st.slot.team_member_id,version:st.slot.service_variation_version,addons:[...st.adds].map(k=>AO[k][0]),total:total(),
+  const body={service:st.svc,minutes:mins(),start_at:st.slot.start_at,team_member_id:st.slot.team_member_id,version:st.slot.service_variation_version,segments:st.slot.segments,addons:[...st.adds].map(k=>AO[k][0]),total:total(),
    customer:{given_name:$('fn').value.trim(),family_name:$('ln').value.trim(),email:$('em').value.trim(),phone:$('ph').value.trim(),note:$('nt').value.trim()},card_token:token,website:$('hpw').value};
   let res={status:'PENDING'};if(!st.demo){const r=await fetch('/.netlify/functions/book',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});res=await r.json();if(!r.ok)throw new Error(res.error||'Something went wrong. Please try again or text Vanessa at (323) 791-2141.')}
   done(res)}catch(x){err.textContent=x.message||'Something went wrong. Please try again.';sum()}}

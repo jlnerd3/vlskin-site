@@ -1,6 +1,6 @@
 // Create the booking: find or create the client, take the $25 deposit, book the facial.
 // If the booking fails after the deposit went through, the deposit is refunded.
-import { json, sq, variation, idem, overLimit, LOCATION_ID } from "./lib/square.mjs";
+import { json, sq, variation, addons as addonServices, idem, overLimit, LOCATION_ID } from "./lib/square.mjs";
 
 const ID = /^[A-Z0-9]{10,40}$/;
 const DEPOSIT = 2500; // cents
@@ -85,10 +85,24 @@ export default async (req, context) => {
       clean(c.note, 400) ? "Client note: " + clean(c.note, 400) : "",
     ].filter(Boolean).join("\n");
     const seg = { service_variation_id: v.id, service_variation_version: b.version || v.version };
-    // Hold the facial plus add-on time on Vanessa's calendar.
-    const want = Math.round(Number(b.minutes) || 0);
-    if (v.minutes && want > v.minutes && want <= v.minutes + 120) seg.duration_minutes = want;
     if (b.team_member_id) seg.team_member_id = clean(b.team_member_id, 40);
+    // Add-ons are booked as their own short services right after the facial, so their time is held.
+    // Only Vanessa's own add-on services are accepted, in the order Square offered them.
+    let segments = [seg];
+    if (Array.isArray(b.segments) && b.segments.length > 1 && b.segments.length <= 6 && b.segments[0]?.service_variation_id === v.id) {
+      try {
+        const A = await addonServices();
+        const ok = new Set(Object.values(A).map((a) => a.id));
+        const rest = b.segments.slice(1);
+        if (rest.every((g) => ok.has(g.service_variation_id)))
+          segments = [seg, ...rest.map((g) => {
+            const a = Object.values(A).find((x) => x.id === g.service_variation_id);
+            const out = { service_variation_id: a.id, service_variation_version: Number(g.service_variation_version) || a.version };
+            if (g.team_member_id || b.team_member_id) out.team_member_id = clean(g.team_member_id || b.team_member_id, 40);
+            return out;
+          })];
+      } catch (_) {}
+    }
     const create = () => sq("/v2/bookings", {
       method: "POST",
       body: {
@@ -98,19 +112,19 @@ export default async (req, context) => {
           location_id: LOCATION_ID,
           customer_id: customerId,
           customer_note: note.slice(0, 1500),
-          appointment_segments: [seg],
+          appointment_segments: segments,
         },
       },
     });
     let r;
     try { r = await create(); }
     catch (err) {
-      // If Square won't take the longer length, book the facial's standard length instead.
-      if (!seg.duration_minutes || /availab|conflict/i.test(err.message)) throw err;
-      delete seg.duration_minutes;
+      // If Square won't take the add-on services, book the facial on its own (add-ons stay in the note).
+      if (segments.length === 1 || /availab|conflict/i.test(err.message)) throw err;
+      segments = [seg];
       r = await create();
     }
-    return json({ booking_id: r.booking.id, status: r.booking.status, minutes: r.booking.appointment_segments?.[0]?.duration_minutes });
+    return json({ booking_id: r.booking.id, status: r.booking.status, minutes: (r.booking.appointment_segments || []).reduce((t, g) => t + (g.duration_minutes || 0), 0) });
   } catch (e) {
     if (payment) {
       try {

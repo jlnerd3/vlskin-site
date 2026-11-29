@@ -118,6 +118,28 @@ export async function variation(id) {
   return out;
 }
 
+// Vanessa's add-on services in Square, keyed the way the booking page names them.
+const ADDON_KEYS = [["led", /led/i], ["nano", /nano/i], ["hf", /high\s*freq/i], ["micro", /microderm/i], ["oxy", /oxygen/i]];
+let addonCache = null;
+export async function addons() {
+  if (addonCache) return addonCache;
+  const r = await sq("/v2/catalog/search-catalog-items", {
+    method: "POST",
+    body: { text_filter: "Add-on", product_types: ["APPOINTMENTS_SERVICE"], limit: 50 },
+  });
+  const out = {};
+  for (const it of r.items || []) {
+    const name = it.item_data?.name || "";
+    if (!/add-?on/i.test(name)) continue;
+    const key = ADDON_KEYS.find(([, re]) => re.test(name))?.[0];
+    const v = it.item_data?.variations?.[0];
+    if (key && v && !out[key])
+      out[key] = { id: v.id, version: v.version, minutes: Math.round((v.item_variation_data?.service_duration || 0) / 60000) };
+  }
+  addonCache = out;
+  return out;
+}
+
 // Signed, expiring "state" for the OAuth connect link, so only a link we issued can finish it.
 export function sign(payload) {
   const h = crypto.createHmac("sha256", process.env.SQUARE_APP_SECRET || "x").update(payload).digest("hex").slice(0, 32);
