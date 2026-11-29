@@ -49,6 +49,10 @@ export default async (req) => {
   if (!keyOk(req.headers.get("x-intake-key"))) return json({ error: "forbidden" }, 403);
   let b;
   try { b = await req.json(); } catch { return json({ error: "bad request" }, 400); }
+  if (b.list_definitions) {
+    try { return json(await sq("/v2/customers/custom-attribute-definitions?limit=100")); }
+    catch (e) { return json({ error: String(e.message) }, 502); }
+  }
   const email = clean(b.email, 120).toLowerCase();
   const doc = clean(b.doc_url, 300);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !/^https:\/\/docs\.google\.com\//.test(doc))
