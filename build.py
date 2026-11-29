@@ -292,7 +292,7 @@ def about():
     <div class="wrap split">
       <div class="pic frame rise">{img("vlskin-dsc03300", "Portrait of Vanessa, the esthetician behind VL Skin, in her Sherman Oaks studio", "(max-width: 900px) 100vw, 42vw")}</div>
       <div class="txt rise d1">
-        <div class="body"><p class="lead">No two faces are alike, and no face is the same twice.</p>
+        <div class="body"><p class="lead">No two faces are alike, and yours is never the same twice.</p>
         <p>Skin keeps a quiet record of your life: the weather, the week you’ve had, how you’ve slept, what you’ve asked of it. It is always changing, and it is always telling you something.</p>
         <p>Vanessa’s work is to read that story. Each facial begins with questions and a close look, then takes shape around what your skin is saying that day. She explains what she sees and why she reaches for each product.</p>
         <p>You leave knowing your skin a little better than when you arrived, and how to care for it until you return.</p></div>
