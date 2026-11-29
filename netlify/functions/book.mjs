@@ -126,7 +126,7 @@ export default async (req, context) => {
       segments = [seg];
       r = await create();
     }
-    return json({ booking_id: r.booking.id, status: r.booking.status, minutes: (r.booking.appointment_segments || []).reduce((t, g) => t + (g.duration_minutes || 0), 0), held: segInfo });
+    return json({ booking_id: r.booking.id, status: r.booking.status, minutes: (r.booking.appointment_segments || []).reduce((t, g) => t + (g.duration_minutes || 0), 0) });
   } catch (e) {
     if (payment) {
       try {

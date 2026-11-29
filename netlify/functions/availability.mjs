@@ -41,15 +41,14 @@ export default async (req) => {
     if (to - from > 31 * 864e5) to = new Date(from.getTime() + 31 * 864e5);
     if (to <= from) return json({ slots: [] });
 
-    let list = null, via = "facial";
+    let list = null;
     if (wanted.length) {
       try {
         const A = await addons();
         if (wanted.every((k) => A[k])) {
           list = await search(from, to, [{ service_variation_id: v.id }, ...wanted.map((k) => ({ service_variation_id: A[k].id }))]);
-          via = "addons";
-        } else via = "missing:" + wanted.filter((k) => !A[k]).join(",") + " have:" + Object.keys(A).join(",");
-      } catch (e) { list = null; via = "error:" + String(e.message).slice(0, 160); }
+        } 
+      } catch (_) { list = null; }
     }
     if (!list) {
       // Fallback: facial alone, keeping only starts where the add-on minutes also fit
@@ -75,7 +74,7 @@ export default async (req) => {
         duration_minutes: g.duration_minutes,
       })),
     }));
-    return new Response(JSON.stringify({ slots, via }), {
+    return new Response(JSON.stringify({ slots }), {
       headers: { "content-type": "application/json", "cache-control": "public, max-age=60" },
     });
   } catch (e) {
