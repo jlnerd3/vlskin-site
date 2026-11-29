@@ -57,28 +57,29 @@ export default async (req) => {
   const qa = (Array.isArray(b.answers) ? b.answers : []).slice(0, 40)
     .map(([q, a]) => [clean(q, 200), clean(a, 300).replace(/\s*\n+\s*/g, " / ")]);
   const { review, parts } = formatIntake(qa);
-  // Square shows this one field as a narrow column with no line breaks, so pack every answer
-  // into one short line: warnings first, then the rest, then everything answered "no" grouped.
-  const SHORT = { "Skin type": "Skin", "Wants help with": "Goal", "Routine": "Routine", "Medications": "Meds",
-    "Recent treatments": "Treatments", "Sun/tanning": "Sun", "Photo permission": "Photos",
-    "Retinoid (last 7 days)": "Retinoid", "Accutane (last 6 months)": "Accutane", "Allergies": "Allergies",
-    "Pregnant/TTC/breastfeeding": "Pregnancy", "Heart/implant/device": "Heart/implant", "Medical conditions": "Conditions" };
+  // Square shows this one field as a narrow column with no line breaks, so write it as a few
+  // plain sentences: warnings first, then skin, goal, routine, meds, sun, photos.
   const NO = /^(no|none|n\/?a|nope|nothing|not that i know( of)?|-|—)\.?$/i;
-  const FLAGGED = ["Retinoid (last 7 days)", "Accutane (last 6 months)", "Allergies", "Pregnant/TTC/breastfeeding",
-    "Heart/implant/device", "Medical conditions", "Recent treatments"];
-  const bits = [review.length ? "⚠ " + review.join(" · ") : "✓ No warnings"], nos = [];
-  let signed = false;
-  for (const [l, a] of parts) {
-    if (l === "Signed") { signed = true; continue; }
-    const k = SHORT[l] || l;
-    if (NO.test(a)) { if (l !== "Photo permission") nos.push(k); else bits.push("Photos: No"); continue; }
-    if (FLAGGED.includes(l) && review.length && review.some((r) => r.startsWith(l.split(" ")[0]))) continue;
-    if (FLAGGED.includes(l) && /^yes$/i.test(a)) continue;
-    bits.push(k + ": " + a.slice(0, 120));
-  }
-  if (nos.length) bits.push("No: " + nos.join(", ").toLowerCase().replace("accutane", "Accutane"));
-  if (signed) bits.push("Consent signed");
-  const value = bits.join(" · ").slice(0, 1000);
+  const get = (l) => { const x = (parts.find(([k]) => k === l) || [])[1]; return x && !NO.test(x) ? x : ""; };
+  const yes = (l) => /^(yes|not sure)/i.test(get(l));
+  const warn = [];
+  if (yes("Retinoid (last 7 days)")) warn.push("Used a retinoid in the last 7 days");
+  if (yes("Accutane (last 6 months)")) warn.push("On Accutane in the last 6 months");
+  if (yes("Pregnant/TTC/breastfeeding")) warn.push("Pregnant, trying, or breastfeeding");
+  if (get("Allergies")) warn.push("Allergies: " + get("Allergies"));
+  if (get("Heart/implant/device")) warn.push("Heart/implant: " + get("Heart/implant/device"));
+  if (get("Medical conditions")) warn.push("Medical: " + get("Medical conditions"));
+  if (get("Recent treatments")) warn.push("Recent treatment: " + get("Recent treatments"));
+  const s = [];
+  s.push(warn.length ? "⚠ " + warn.join(". ⚠ ") + "." : "✓ No health warnings.");
+  if (get("Skin type")) { const t = get("Skin type").toLowerCase(); s.push(t[0].toUpperCase() + t.slice(1) + " skin."); }
+  if (get("Wants help with")) s.push("Wants help with " + get("Wants help with").toLowerCase().replace(/\.$/, "") + ".");
+  if (get("Routine")) s.push("Routine: " + get("Routine").replace(/\.$/, "") + ".");
+  if (get("Medications")) s.push("Takes " + get("Medications").replace(/\.$/, "") + ".");
+  if (get("Sun/tanning")) s.push("Sun: " + get("Sun/tanning").replace(/\.$/, "") + ".");
+  const ph = (parts.find(([k]) => k === "Photo permission") || [])[1] || "";
+  if (ph) s.push(/^yes/i.test(ph) ? "OK to post photos." : "No photos.");
+  const value = s.join(" ").slice(0, 1000);
 
   try {
     await ensureDefinitions();
