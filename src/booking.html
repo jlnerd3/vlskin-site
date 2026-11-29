@@ -8,7 +8,7 @@
 .bsteps i{font-style:normal}
 .bsteps b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);font-weight:500;font-size:10px;letter-spacing:0;transition:.25s}
 .bsteps .on{color:var(--ink)}.bsteps .on b{background:var(--ink);color:var(--cream);border-color:var(--ink)}
-.bsteps .done b{background:var(--brass);border-color:var(--brass);color:#fff}
+.bsteps .bdn b{background:var(--brass);border-color:var(--brass);color:#fff}
 .bw-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(32px,5vw,64px);align-items:start}
 .panel{min-width:0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:clamp(22px,3vw,40px);min-height:520px;box-shadow:0 30px 70px -50px rgba(43,31,29,.45)}
 .pane{display:none;animation:fadeup .35s ease}.pane.on{display:block}
@@ -145,6 +145,7 @@
      <div class="fld"><label for="em">Email</label><input id="em" type="email" autocomplete="email" required></div>
      <div class="fld"><label for="ph">Mobile phone</label><input id="ph" type="tel" autocomplete="tel" required></div>
      <div class="fld full"><label for="nt">Anything Vanessa should know? (optional)</label><textarea id="nt"></textarea></div>
+     <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="hpw">Website</label><input id="hpw" tabindex="-1" autocomplete="off"></div>
     </form>
     <div class="err" id="err3"></div>
    </div>
@@ -183,8 +184,8 @@ const S=[
   ['RTQJVXSZYXTHTI62B6NK76A5','Nano Infusion Facial',135,75,'For skin that looks tired or dull. Nano infusion with a customized vitamin C or peptide ampoule, LED therapy and a treatment mask.',['hf','micro','oxy']],
   ['YUYAHW3LXVG6YRKEBILPJR37','Firming Peptide Facial',145,75,'An age-defying treatment: Circadia’s firming peptide mask, advanced peptides and red LED light therapy.',['nano','hf','micro','oxy']]]],
  ['Treatments',[
-  ['M5AKVOP5SOLAZM7KXMSHX4WH','Microdermabrasion Facial',120,70,'',ALL],
-  ['F6XW4XGBFWYV6EDPXR7QYWQW','Microdermabrasion + Oxygen Infusion Facial',130,75,'',ALL],
+  ['M5AKVOP5SOLAZM7KXMSHX4WH','Microdermabrasion Facial',120,70,'',['led','nano','hf','oxy']],
+  ['F6XW4XGBFWYV6EDPXR7QYWQW','Microdermabrasion + Oxygen Infusion Facial',130,75,'',['led','nano','hf']],
   ['3GKQ5UV4GV2YREDFDE7FLR5R','Customized Peel Facial · No Downtime',140,70,'',ALL],
   ['WO6PLXO47FBMY2SHNZXOKNZP','The Back Facial',100,45,'',ALL]]]];
 const SV=S.flatMap(g=>g[1]);const d=document,$=id=>d.getElementById(id);
@@ -199,11 +200,11 @@ const total=()=>{const s=svc();if(!s)return 0;let t=s[2];st.adds.forEach(k=>t+=A
 const mins=()=>{const s=svc();if(!s)return 0;let m=s[3];st.adds.forEach(k=>m+=AO[k][2]);return m};
 // step 1
 function r1(){$('p1').innerHTML=S.map(([g,items])=>'<div class="grp">'+g+'</div>'+items.map(([id,n,p,m,desc,ao,tag])=>{const sel=id===st.svc;
- return '<div class="bsv'+(sel?' sel':'')+'" data-id="'+id+'"><div class="svc-h"><span class="radio"></span><h3>'+n+(tag?'<span class="btag">'+tag+'</span>':'')+'</h3><span class="pr">$'+p+'</span><span class="bmeta">'+dur(m)+'</span>'+(desc?'<p>'+desc+'</p>':'')+'</div>'
+ return '<div class="bsv'+(sel?' sel':'')+'" data-id="'+id+'" role="radio" tabindex="0" aria-checked="'+sel+'" aria-label="'+n+', $'+p+', '+dur(m)+'"><div class="svc-h"><span class="radio"></span><h3>'+n+(tag?'<span class="btag">'+tag+'</span>':'')+'</h3><span class="pr">$'+p+'</span><span class="bmeta">'+dur(m)+'</span>'+(desc?'<p>'+desc+'</p>':'')+'</div>'
  +'<div class="adds"><div class="lbl">Enhance your facial · optional</div>'+ao.map(k=>'<div class="ao'+(st.adds.has(k)?' on':'')+'" data-a="'+k+'" role="checkbox" tabindex="0" aria-checked="'+st.adds.has(k)+'"><span class="bx">'+(st.adds.has(k)?'✓':'')+'</span><span class="n">'+AO[k][0]+'</span><span class="m">+'+AO[k][2]+' min · $'+AO[k][1]+'</span></div>').join('')+'</div></div>'}).join('')).join('')}
 $('p1').addEventListener('click',e=>{const a=e.target.closest('.ao');if(a){const k=a.dataset.a;st.adds.has(k)?st.adds.delete(k):st.adds.add(k);st.day=st.slot=null;st.avail={};r1();sum();return}
  const s=e.target.closest('.bsv');if(s&&s.dataset.id!==st.svc){st.svc=s.dataset.id;st.adds.clear();st.day=st.slot=null;st.avail={};r1();sum();s.scrollIntoView&&0}});
-$('p1').addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&e.target.classList.contains('ao')){e.preventDefault();e.target.click()}});
+$('p1').addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&(e.target.classList.contains('ao')||e.target.classList.contains('bsv'))){e.preventDefault();const id=e.target.dataset.id;e.target.click();if(id){const n=d.querySelector('.bsv[data-id="'+id+'"]');n&&n.focus()}}});
 // availability
 async function loadMonth(){const m=st.month,y=m.getFullYear(),mo=m.getMonth();const key=y+'-'+mo+'-'+st.svc+'-'+mins();if(st.avail[key])return st.avail[key];
  $('slots').innerHTML='';$('slotsH').textContent='Loading times…';
@@ -233,17 +234,17 @@ function sum(){const s=svc();let rows=s?['<div class="row"><span>'+s[1]+'</span>
  $('sumRows').innerHTML=rows.join('');$('sumTot').textContent='$'+total();
  const w=$('sumWhen');if(st.slot){w.classList.add('on');w.innerHTML='<b style="font-weight:500">'+fmtDay(st.slot.start_at)+'</b><br>'+fmtTime(st.slot.start_at)+' · '+dur(mins())}else w.classList.remove('on');
  const ok=ready();[$('nextB'),$('mbarB'),$('sumB')].forEach(b=>{b.classList.toggle('dis',!ok);b.firstChild.textContent=LABEL[st.step]+' '});
- $('mbarL').textContent=s?(st.slot?fmtTime(st.slot.start_at)+' · ':'')+s[1]:'Choose a facial';$('mbarT').textContent='$'+total();
+ $('mbarL').textContent=s?(st.slot?new Date(st.slot.start_at).toLocaleDateString('en-US',{timeZone:TZ,weekday:'short',month:'short',day:'numeric'})+', '+fmtTime(st.slot.start_at)+' · ':'')+s[1]:'Choose a facial';$('mbarT').textContent='$'+total();
  $('backB').style.visibility=st.step>1?'visible':'hidden'}
 function go(n){st.step=n;d.body.classList.toggle('bdone',n===5);d.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',+p.dataset.step===n));
- [...$('bsteps').children].forEach((x,i)=>{x.classList.toggle('on',i+1===n);x.classList.toggle('done',i+1<n)});
+ [...$('bsteps').children].forEach((x,i)=>{x.classList.toggle('on',i+1===n);x.classList.toggle('bdn',i+1<n)});
  $('title').firstChild.textContent=['','Choose your facial.','Pick your time.','Your details.',PAY?'Hold your time.':'Confirm your booking.',st.booked==='ACCEPTED'?'You’re booked.':'Request received.'][n];$('bsteps').style.visibility=n===5?'hidden':'';
  $('nav').style.display=(n===5||n===1)?'none':'';$('mbar').style.display=n===5?'none':'';$('sum').style.display=n===5?'none':'';
  if(n===2){if(!st.month){const t=new Date();st.month=new Date(t.getFullYear(),t.getMonth(),1)}r2()}
  if(n===4)initCard();
  sum();scrollTo({top:0,behavior:'smooth'})}
 async function next(e){e&&e.preventDefault();if(!ready())return;
- if(st.step===3){const f=$('fDetails');const bad=[...f.querySelectorAll('input[required]')].find(i=>!i.value.trim()||(i.type==='email'&&!/^\S+@\S+\.\S+$/.test(i.value)));if(bad){$('err3').textContent='Please fill in '+bad.previousElementSibling.textContent.toLowerCase()+'.';bad.focus();return}$('err3').textContent=''}
+ if(st.step===3){const f=$('fDetails');const bad=[...f.querySelectorAll('input[required]')].find(i=>!i.value.trim()||(i.type==='email'&&!/^\S+@\S+\.\S+$/.test(i.value.trim()))||(i.type==='tel'&&i.value.replace(/\D/g,'').length<10));if(bad){const lbl=bad.previousElementSibling.textContent.toLowerCase();$('err3').textContent=!bad.value.trim()?'Please fill in '+lbl+'.':'Please check your '+lbl+'.';bad.focus();return}$('err3').textContent=''}
  if(st.step===4)return book();go(st.step+1)}
 $('nextB').onclick=next;$('mbarB').onclick=next;$('sumB').onclick=next;$('backB').onclick=()=>go(st.step-1);
 // payment
@@ -255,7 +256,7 @@ async function book(){const err=$('err4');err.textContent='';if(!$('agree').chec
  const btns=[$('nextB'),$('mbarB'),$('sumB')];btns.forEach(b=>b.classList.add('dis'));
  try{let token=null;if(!st.demo&&PAY){if(!card)throw new Error('The card form did not load. Please refresh the page.');const t=await card.tokenize();if(t.status!=='OK')throw new Error('Please check your card details.');token=t.token}
   const body={service:st.svc,minutes:mins(),start_at:st.slot.start_at,team_member_id:st.slot.team_member_id,version:st.slot.service_variation_version,addons:[...st.adds].map(k=>AO[k][0]),total:total(),
-   customer:{given_name:$('fn').value.trim(),family_name:$('ln').value.trim(),email:$('em').value.trim(),phone:$('ph').value.trim(),note:$('nt').value.trim()},card_token:token};
+   customer:{given_name:$('fn').value.trim(),family_name:$('ln').value.trim(),email:$('em').value.trim(),phone:$('ph').value.trim(),note:$('nt').value.trim()},card_token:token,website:$('hpw').value};
   let res={status:'PENDING'};if(!st.demo){const r=await fetch('/.netlify/functions/book',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});res=await r.json();if(!r.ok)throw new Error(res.error||'Something went wrong. Please try again or text Vanessa at (323) 791-2141.')}
   done(res)}catch(x){err.textContent=x.message||'Something went wrong. Please try again.';sum()}}
 function done(res){st.booked=res.status;const s=svc();$('p5').innerHTML='<div class="done"><div class="tick">✓</div><h2>'+(res.status==='ACCEPTED'?'See you soon, ':'Thank you, ')+$('fn').value.trim()+'.</h2><p class="lead" style="max-width:460px;margin:8px auto 0">'+(res.status==='ACCEPTED'?'A confirmation is on its way to your email.':'Vanessa will confirm your appointment shortly. Watch your email and texts.')+'</p>'
@@ -266,5 +267,6 @@ if(!PAY){$('p4').querySelector('.lead').textContent='Review your appointment and
 if(new URLSearchParams(location.search).get('demo')==='1'){st.demo=true;$('demo').classList.add('on')}
 const q=new URLSearchParams(location.search).get('s');if(q&&SV.find(x=>x[0]===q))st.svc=q;
 r1();sum();
+if(q&&st.svc){const c=d.querySelector('.bsv.sel');if(c&&innerWidth<900)setTimeout(()=>c.scrollIntoView({block:'center'}),150)}
 })();
 </script>

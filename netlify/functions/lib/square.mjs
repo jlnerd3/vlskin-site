@@ -23,6 +23,30 @@ export const json = (body, status = 200) =>
 
 const store = () => getStore("square");
 
+// Tokens currently saved, or null.
+export async function savedTokens() {
+  return await store().get("oauth", { type: "json" });
+}
+
+// Does this access token belong to the account that owns VL Skin's location?
+export async function ownsLocation(token) {
+  const r = await fetch(API + "/v2/locations/" + LOCATION_ID, {
+    headers: { authorization: "Bearer " + token, "square-version": VERSION },
+  });
+  return r.ok;
+}
+
+// Simple per-visitor limit, stored in Blobs. Returns true when over the limit.
+export async function overLimit(key, max, windowMs) {
+  const s = getStore("ratelimit");
+  const k = crypto.createHash("sha256").update(key).digest("hex").slice(0, 32);
+  const now = Date.now();
+  const hits = ((await s.get(k, { type: "json" })) || []).filter((t) => now - t < windowMs);
+  hits.push(now);
+  await s.setJSON(k, hits);
+  return hits.length > max;
+}
+
 export async function saveTokens(t) {
   await store().setJSON("oauth", {
     access_token: t.access_token,

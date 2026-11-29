@@ -2,7 +2,9 @@
 //   /.netlify/functions/square-oauth?start=1  -> sends her to Square to approve
 //   Square redirects back here with ?code=...  -> tokens are saved to Netlify Blobs
 // The tokens are never shown on screen.
-import { API, SCOPES, exchangeCode, saveTokens, sign, verify } from "./lib/square.mjs";
+import { API, SCOPES, exchangeCode, saveTokens, savedTokens, ownsLocation, sign, verify } from "./lib/square.mjs";
+
+const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 const page = (title, msg) =>
   new Response(
@@ -24,10 +26,15 @@ export default async (req) => {
     });
     return Response.redirect(API + "/oauth2/authorize?" + q, 302);
   }
-  if (u.searchParams.get("error")) return page("Not connected", "Square said: " + u.searchParams.get("error_description"));
+  if (u.searchParams.get("error")) return page("Not connected", "Square said: " + esc(u.searchParams.get("error_description")));
   if (!verify(u.searchParams.get("state"))) return page("Link expired", "Please start again from the connect link.");
   try {
     const t = await exchangeCode(u.searchParams.get("code"));
+    // Only VL Skin's own Square account may connect: it must own the studio's location,
+    // and once connected, no other merchant can replace it.
+    const prev = await savedTokens();
+    if (!(await ownsLocation(t.access_token)) || (prev?.merchant_id && prev.merchant_id !== t.merchant_id))
+      return page("Wrong Square account", "This isn't VL Skin's Square account, so nothing was changed.");
     await saveTokens(t);
     return page("Square is connected", "Online booking on vlskin.la can now read Vanessa's calendar and take bookings.");
   } catch (e) {

@@ -1,6 +1,6 @@
 // Create the booking: find or create the client, take the $25 deposit, book the facial.
 // If the booking fails after the deposit went through, the deposit is refunded.
-import { json, sq, variation, idem, LOCATION_ID } from "./lib/square.mjs";
+import { json, sq, variation, idem, overLimit, LOCATION_ID } from "./lib/square.mjs";
 
 const ID = /^[A-Z0-9]{10,40}$/;
 const DEPOSIT = 2500; // cents
@@ -15,10 +15,15 @@ function phoneE164(p) {
   return d.length >= 8 ? "+" + d : null;
 }
 
-export default async (req) => {
+export default async (req, context) => {
   if (req.method !== "POST") return json({ error: "method" }, 405);
   let b;
   try { b = await req.json(); } catch { return json({ error: "Please try again." }, 400); }
+  // Spam guards: a hidden field people never fill, and at most 4 bookings per visitor per hour.
+  if (b.website) return json({ error: "Please try again." }, 400);
+  const ip = context?.ip || req.headers.get("x-nf-client-connection-ip") || "unknown";
+  if (await overLimit("book:" + ip, 4, 3600e3))
+    return json({ error: "Too many booking attempts. Please text Vanessa at (323) 791-2141." }, 429);
   const c = b.customer || {};
   const email = clean(c.email, 120).toLowerCase();
   const phone = phoneE164(c.phone);
