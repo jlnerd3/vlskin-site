@@ -88,6 +88,12 @@ export default async (req) => {
       body: { query: { filter: { email_address: { exact: email } } }, limit: 1 },
     });
     let id = found.customers?.[0]?.id;
+    // Clear the old long intake copy from the profile note (the summary field replaces it).
+    const c0 = found.customers?.[0];
+    if (c0 && /INTAKE FORM \(/.test(c0.note || "")) {
+      const rest = c0.note.replace(/INTAKE FORM \([^)]*\)[\s\S]*?(?=\n\n|$)\n*/g, "").trim();
+      await sq("/v2/customers/" + c0.id, { method: "PUT", body: { note: rest, version: c0.version } }).catch(() => {});
+    }
     if (!id) {
       const made = await sq("/v2/customers", {
         method: "POST",
