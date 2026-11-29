@@ -569,6 +569,10 @@ const s=new URLSearchParams(location.search).get('s');const f=L.find(x=>x.datase
 def book_preview():
     return '<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=/book/"><title>Book | VL Skin</title></head><body><a href="/book/">Book a facial</a></body></html>'
 
+def book_new():
+    body = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "src", "booking.html"), encoding="utf-8").read()
+    return head("Book your facial | VL Skin", "Book your facial with Vanessa in Sherman Oaks.", "/book-new/", '<meta name="robots" content="noindex">') + "<body>\n" + header("book", inner=True) + body + footer()
+
 HEADERS = """/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
@@ -585,7 +589,7 @@ HEADERS = """/*
 def main():
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "publish")
     w = lambda p, s: (os.makedirs(os.path.dirname(os.path.join(out, p)), exist_ok=True), open(os.path.join(out, p), "w").write(s))
-    w("index.html", home()); w("contact/index.html", contact()); w("thank-you/index.html", thanks()); w("intake/index.html", intake()); w("intake-complete/index.html", intake_complete()); w("book/index.html", book()); 
+    w("index.html", home()); w("contact/index.html", contact()); w("thank-you/index.html", thanks()); w("intake/index.html", intake()); w("intake-complete/index.html", intake_complete()); w("book/index.html", book()); w("book-new/index.html", book_new()); 
     w("assets/vl.js", JS); w("_redirects", REDIRECTS); w("_headers", HEADERS)
     w("robots.txt", "User-agent: *\nAllow: /\nSitemap: https://vlskin.la/sitemap.xml\n")
     w("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'

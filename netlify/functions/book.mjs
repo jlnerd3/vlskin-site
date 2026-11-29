@@ -1,0 +1,110 @@
+// Create the booking: find or create the client, take the $25 deposit, book the facial.
+// If the booking fails after the deposit went through, the deposit is refunded.
+import { json, sq, variation, idem, LOCATION_ID } from "./lib/square.mjs";
+
+const ID = /^[A-Z0-9]{10,40}$/;
+const DEPOSIT = 2500; // cents
+const clean = (s, n = 200) => String(s || "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, n);
+
+function phoneE164(p) {
+  const d = String(p || "").replace(/\D/g, "");
+  if (d.length === 10) return "+1" + d;
+  if (d.length === 11 && d[0] === "1") return "+" + d;
+  return d.length >= 8 ? "+" + d : null;
+}
+
+export default async (req) => {
+  if (req.method !== "POST") return json({ error: "method" }, 405);
+  let b;
+  try { b = await req.json(); } catch { return json({ error: "Please try again." }, 400); }
+  const c = b.customer || {};
+  const email = clean(c.email, 120).toLowerCase();
+  const phone = phoneE164(c.phone);
+  if (!ID.test(b.service || "") || !b.start_at || isNaN(Date.parse(b.start_at)) || !b.card_token)
+    return json({ error: "Something was missing. Please go back and try again." }, 400);
+  if (!clean(c.given_name) || !clean(c.family_name) || !/^\S+@\S+\.\S+$/.test(email) || !phone)
+    return json({ error: "Please check your name, email and phone number." }, 400);
+  if (Date.parse(b.start_at) < Date.now()) return json({ error: "That time has passed. Please pick another." }, 400);
+
+  let payment = null;
+  try {
+    const v = await variation(b.service);
+
+    // 1. Client: reuse an existing Square customer with this email, otherwise create one.
+    let customerId;
+    const found = await sq("/v2/customers/search", {
+      method: "POST",
+      body: { query: { filter: { email_address: { exact: email } } }, limit: 1 },
+    });
+    if (found.customers?.length) customerId = found.customers[0].id;
+    else {
+      const made = await sq("/v2/customers", {
+        method: "POST",
+        body: {
+          idempotency_key: idem(),
+          given_name: clean(c.given_name, 60),
+          family_name: clean(c.family_name, 60),
+          email_address: email,
+          phone_number: phone,
+          note: "Booked online at vlskin.la",
+        },
+      });
+      customerId = made.customer.id;
+    }
+
+    // 2. Deposit.
+    const when = new Date(b.start_at).toLocaleString("en-US", { timeZone: "America/Los_Angeles", dateStyle: "medium", timeStyle: "short" });
+    const p = await sq("/v2/payments", {
+      method: "POST",
+      body: {
+        idempotency_key: idem(),
+        source_id: b.card_token,
+        amount_money: { amount: DEPOSIT, currency: "USD" },
+        customer_id: customerId,
+        location_id: LOCATION_ID,
+        autocomplete: true,
+        note: clean(`Deposit · vlskin.la booking · ${when}`, 200),
+      },
+    });
+    payment = p.payment;
+
+    // 3. Booking.
+    const addons = Array.isArray(b.addons) ? b.addons.map((x) => clean(x, 40)).filter(Boolean).slice(0, 5) : [];
+    const note = [
+      addons.length ? "Add-ons: " + addons.join(", ") : "",
+      "$25 deposit paid online (payment " + payment.id + ")",
+      clean(c.note, 400) ? "Client note: " + clean(c.note, 400) : "",
+    ].filter(Boolean).join("\n");
+    const seg = { service_variation_id: v.id, service_variation_version: b.version || v.version };
+    if (b.team_member_id) seg.team_member_id = clean(b.team_member_id, 40);
+    const r = await sq("/v2/bookings", {
+      method: "POST",
+      body: {
+        idempotency_key: idem(),
+        booking: {
+          start_at: b.start_at,
+          location_id: LOCATION_ID,
+          customer_id: customerId,
+          customer_note: note.slice(0, 1500),
+          appointment_segments: [seg],
+        },
+      },
+    });
+    return json({ booking_id: r.booking.id, status: r.booking.status });
+  } catch (e) {
+    if (payment) {
+      try {
+        await sq("/v2/refunds", {
+          method: "POST",
+          body: { idempotency_key: idem(), payment_id: payment.id, amount_money: { amount: DEPOSIT, currency: "USD" }, reason: "Online booking could not be completed" },
+        });
+      } catch {}
+    }
+    if (e.message === "NOT_CONNECTED") return json({ error: "Online booking is being set up. Please text Vanessa at (323) 791-2141." }, 503);
+    const card = (e.errors || []).find((x) => x.category === "PAYMENT_METHOD_ERROR");
+    if (card) return json({ error: "Your card was declined. Please try another card." }, 402);
+    const taken = /availab|conflict|not available/i.test(e.message);
+    if (taken) return json({ error: "Sorry, that time was just taken. Please pick another." + (payment ? " Your deposit was refunded." : "") }, 409);
+    return json({ error: "We couldn't complete your booking." + (payment ? " Your deposit was refunded." : "") + " Please try again or text Vanessa at (323) 791-2141." }, 502);
+  }
+};
