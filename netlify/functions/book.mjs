@@ -88,20 +88,21 @@ export default async (req, context) => {
     if (b.team_member_id) seg.team_member_id = clean(b.team_member_id, 40);
     // Add-ons are booked as their own short services right after the facial, so their time is held.
     // Only Vanessa's own add-on services are accepted, in the order Square offered them.
-    let segments = [seg];
+    let segments = [seg], segInfo = "facial only";
     if (Array.isArray(b.segments) && b.segments.length > 1 && b.segments.length <= 6 && b.segments[0]?.service_variation_id === v.id) {
       try {
         const A = await addonServices();
         const ok = new Set(Object.values(A).map((a) => a.id));
         const rest = b.segments.slice(1);
-        if (rest.every((g) => ok.has(g.service_variation_id)))
+        segInfo = rest.every((g) => ok.has(g.service_variation_id)) ? "addons" : "unknown add-on ids";
+        if (segInfo === "addons")
           segments = [seg, ...rest.map((g) => {
             const a = Object.values(A).find((x) => x.id === g.service_variation_id);
             const out = { service_variation_id: a.id, service_variation_version: Number(g.service_variation_version) || a.version };
             if (g.team_member_id || b.team_member_id) out.team_member_id = clean(g.team_member_id || b.team_member_id, 40);
             return out;
           })];
-      } catch (_) {}
+      } catch (e) { segInfo = "lookup failed: " + String(e.message).slice(0, 120); }
     }
     const create = () => sq("/v2/bookings", {
       method: "POST",
@@ -121,10 +122,11 @@ export default async (req, context) => {
     catch (err) {
       // If Square won't take the add-on services, book the facial on its own (add-ons stay in the note).
       if (segments.length === 1 || /availab|conflict/i.test(err.message)) throw err;
+      segInfo = "square refused add-ons: " + String(err.message).slice(0, 160);
       segments = [seg];
       r = await create();
     }
-    return json({ booking_id: r.booking.id, status: r.booking.status, minutes: (r.booking.appointment_segments || []).reduce((t, g) => t + (g.duration_minutes || 0), 0) });
+    return json({ booking_id: r.booking.id, status: r.booking.status, minutes: (r.booking.appointment_segments || []).reduce((t, g) => t + (g.duration_minutes || 0), 0), held: segInfo });
   } catch (e) {
     if (payment) {
       try {
