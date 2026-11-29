@@ -103,7 +103,6 @@ def header(active, inner=False):
 <div class="drawer" id="drawer" aria-hidden="true">
   <a class="big" href="/">Home</a>
   <a class="big" href="{BOOK}">Book your facial</a>
-  <a class="big" href="/intake/">Intake form</a>
   <a class="big" href="/contact">Contact</a>
   <a class="btn btn-light drawer-book" href="{BOOK}">Book a facial {ARR}</a>
   <div class="meta">{e(ADDR1)}<br>{e(ADDR2)}<br><a href="{PHONE_HREF}">{PHONE}</a> · <a href="mailto:{EMAIL}">{EMAIL}</a></div>
