@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Book your facial | VL Skin</title>
+<meta name="description" content="Choose your facial with Vanessa in Sherman Oaks, then pick a time. First facial $99.">
+<link rel="canonical" href="https://vlskin.la/book/">
+<meta name="theme-color" content="#2b2220">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VL Skin">
+<meta property="og:title" content="Book your facial | VL Skin">
+<meta property="og:description" content="Choose your facial with Vanessa in Sherman Oaks, then pick a time. First facial $99.">
+<meta property="og:url" content="https://vlskin.la/book/">
+<meta property="og:image" content="https://vlskin.la/images/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="/images/favicon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/favicon-192.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preload" href="/fonts/Jost-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/vl.css?v=21">
+<style>
+.bk{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(32px,5vw,72px);align-items:start;padding-top:clamp(130px,12vw,150px);padding-bottom:120px}
+.bk-top{grid-column:1/-1;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.bk-top h1{font-size:clamp(34px,3.6vw,52px);line-height:1.04;margin:12px 0 0}
+.steps{display:flex;gap:26px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.steps>span{display:flex;align-items:center;gap:9px}
+.steps b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);font-weight:500;font-size:10px;letter-spacing:0}
+.steps .on{color:var(--ink)}.steps .on b{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.grp{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:38px 0 6px;display:flex;align-items:center;gap:14px}
+.grp:first-child{margin-top:0}
+.grp::after{content:"";flex:1;height:1px;background:var(--line)}
+.svc2{display:grid;grid-template-columns:1fr auto;gap:6px 24px;padding:24px 4px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .2s;border-radius:6px}
+.svc2:hover{background:rgba(255,255,255,.45)}
+.svc2 h2{font-size:22px;margin:0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.svc2 .tag{font:500 9px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;background:var(--ink);color:var(--cream);padding:6px 9px;border-radius:20px;white-space:nowrap}
+.svc2 .pr{font-family:var(--serif);font-size:22px;text-align:right}
+.svc2 .meta{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.svc2 p{grid-column:1/-1;margin:6px 0 0;color:var(--muted);font-size:15px;line-height:1.6;max-width:620px}
+.svc2 .pick{grid-column:1/-1;justify-self:start;margin-top:10px;font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink);background:none;border:0;padding:6px 0;cursor:pointer;text-decoration:none}
+.svc2.sel{background:#fff;border:1px solid var(--ink);padding:24px 22px;margin:8px 0}
+.svc2.sel .pick{color:var(--brass)}
+.addons{grid-column:1/-1;margin-top:16px;border-top:1px solid var(--line);padding-top:14px;display:none}
+.svc2.sel .addons{display:block}
+.addons .lbl{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.ao{display:flex;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.ao:last-child{border-bottom:0}
+.ao span:first-child{flex:1}.ao span:last-child{color:var(--muted);font-size:13px}
+.sum{position:sticky;top:110px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:28px;box-shadow:0 24px 60px -40px rgba(43,31,29,.4)}
+.sum h2{font-size:24px;margin:0 0 18px}
+.sum .row{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding:10px 0;border-bottom:1px solid var(--line)}
+.sum .row.sub{font-size:13px;color:var(--muted)}
+.sum .dep{font-size:12px;color:var(--muted);margin-top:14px;line-height:1.55}
+.sum .btn{width:100%;justify-content:center;margin-top:20px}
+.sum .btn.dis{opacity:.35;pointer-events:none}
+.sum .note{font-size:12px;color:var(--muted);margin-top:14px;text-align:center}
+.sum .note a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+#mbook{display:none!important}
+@media(max-width:900px){
+ .bk{grid-template-columns:1fr;padding-top:110px;padding-bottom:40px}
+ .steps{gap:12px}.steps>span i{display:none}
+ .sum{position:fixed;left:0;right:0;bottom:0;top:auto;border-radius:16px 16px 0 0;padding:16px 20px calc(18px + env(safe-area-inset-bottom));z-index:20;box-shadow:0 -12px 40px -20px rgba(43,31,29,.35)}
+ .sum h2,.sum .row.sub,.sum .dep,.sum .note{display:none}
+ .sum .row{border:0;padding:0 0 2px;font-size:15px}
+ .sum .btn{margin-top:10px}
+ footer{padding-bottom:150px}
+}
+</style>
+<script type="speculationrules">{"prefetch":[{"source":"document","where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr inner" id="hdr">
+  <div class="wrap">
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span></button>
+    <nav aria-label="Main"><a href="/">Home</a><a href="/book/" aria-current="page">Book your facial</a><a href="/contact/">Contact</a></nav>
+    <a class="logo" href="/" aria-label="VL Skin home"><img class="ll" src="/images/logo-light.png" alt="VL Skin" width="640" height="203"><img class="ld" src="/images/logo-dark.png" alt="" width="640" height="203"></a>
+    <div class="hdr-cta"><a class="btn" href="/book/" aria-label="Book a facial"><span class="hide-sm">Book a facial</span><span class="show-sm">Book</span></a></div>
+  </div>
+</header>
+<div class="drawer" id="drawer" aria-hidden="true">
+  <a class="big" href="/">Home</a>
+  <a class="big" href="/book/">Book your facial</a>
+  <a class="big" href="/contact/">Contact</a>
+  <a class="btn btn-light drawer-book" href="/book/">Book a facial <span class="arr" aria-hidden="true">→</span></a>
+  <div class="meta">13542 Ventura Blvd (Room 5)<br>Sherman Oaks, CA 91423<br><a href="tel:+13237912141">(323) 791-2141</a> · <a href="mailto:vlskin.la@gmail.com">vlskin.la@gmail.com</a></div>
+</div>
+
+<main id="main">
+<div class="wrap bk">
+ <div class="bk-top">
+  <div><div class="eyebrow">Online booking</div><h1>Choose your facial.</h1></div>
+  <div class="steps" aria-label="Booking steps"><span class="on"><b>1</b><i>Facial</i></span><span><b>2</b><i>Time</i></span><span><b>3</b><i>Details</i></span><span><b>4</b><i>Confirm</i></span></div>
+ </div>
+ <div class="bk-list"><div class="grp">Start here</div><article class="svc2" data-id="DW3CXB4X5ZXCHLDQDO6XQCB6" data-n="First-Time Client Special" data-p="99" data-d="1 hr 5 min"><h2>First-Time Client Special<span class="tag">New clients</span></h2><div class="pr">$99</div><div class="meta">1 hr 5 min</div><p>A skin analysis and a customized facial, with one treatment chosen for your skin: LED, oxygen infusion, microdermabrasion or high frequency.</p><a class="pick" href="https://book.squareup.com/appointments/bj9b3g5pm6ix2a/location/LF4TMKNX3GC0X/services/DW3CXB4X5ZXCHLDQDO6XQCB6">Select <span class="arr" aria-hidden="true">→</span></a><div class="addons"><div class="lbl">Optional add-ons · you’ll choose these on the next step</div><div class="ao"><span>LED light therapy</span><span>+10 min · $10</span></div><div class="ao"><span>Nano infusion</span><span>+10 min · $25</span></div><div class="ao"><span>High frequency</span><span>+5 min · $10</span></div><div class="ao"><span>Microdermabrasion</span><span>+10 min · $15</span></div><div class="ao"><span>Oxygen infusion</span><span>+5 min · $10</span></div></div></article><div class="grp">Facials</div><article class="svc2" data-id="SS35KFPBONPUJAXSMQ5HYZ7Z" data-n="Essential Facial" data-p="100" data-d="45 min"><h2>Essential Facial</h2><div class="pr">$100</div><div class="meta">45 min</div><p>A focused refresh: double cleanse, skin analysis, exfoliation, extractions as needed and finishing skincare.</p><a class="pick" href="https://book.squareup.com/appointments/bj9b3g5pm6ix2a/location/LF4TMKNX3GC0X/services/SS35KFPBONPUJAXSMQ5HYZ7Z">Select <span class="arr" aria-hidden="true">→</span></a><div class="addons"><div class="lbl">Optional add-ons · you’ll choose these on the next step</div><div class="ao"><span>LED light therapy</span><span>+10 min · $10</span></div><div class="ao"><span>Nano infusion</span><span>+10 min · $25</span></div><div class="ao"><span>High frequency</span><span>+5 min · $10</span></div><div class="ao"><span>Microdermabrasion</span><span>+10 min · $15</span></div><div class="ao"><span>Oxygen infusion</span><span>+5 min · $10</span></div></div></article><article class="svc2" data-id="QTALNY6LC4LELE6OKVDTRDWL" data-n="Signature Facial" data-p="110" data-d="1 hr"><h2>Signature Facial</h2><div class="pr">$110</div><div class="meta">1 hr</div><p>Vanessa’s core facial, built around your skin that day. Extractions as needed, a treatment mask and LED light therapy.</p><a class="pick" href="https://book.squareup.com/appointments/bj9b3g5pm6ix2a/location/LF4TMKNX3GC0X/services/QTALNY6LC4LELE6OKVDTRDWL">Select <span class="arr" aria-hidden="true">→</span></a><div class="addons"><div class="lbl">Optional add-ons · you’ll choose these on the next step</div><div class="ao"><span>Nano infusion</span><span>+10 min · $25</span></div><div class="ao"><span>High frequency</span><span>+5 min · $10</span></div><div class="ao"><span>Microdermabrasion</span><span>+10 min · $15</span></div><div class="ao"><span>Oxygen infusion</span><span>+5 min · $10</span></div></div></article><article class="svc2" data-id="RTQJVXSZYXTHTI62B6NK76A5" data-n="Nano Infusion Facial" data-p="135" data-d="1 hr 15 min"><h2>Nano Infusion Facial</h2><div class="pr">$135</div><div class="meta">1 hr 15 min</div><p>For skin that looks tired or dull. Nano infusion with a customized vitamin C or peptide ampoule, LED therapy and a treatment mask.</p><a class="pick" href="https://book.squareup.com/appointments/bj9b3g5pm6ix2a/location/LF4TMKNX3GC0X/services/RTQJVXSZYXTHTI62B6NK76A5">Select <span class="arr" aria-hidden="true">→</span></a><div class="addons"><div class="lbl">Optional add-ons · you’ll choose these on the next step</div><div class="ao"><span>High frequency</span><span>+5 min · $10</span></div><div class="ao"><span>Microdermabrasion</span><span>+10 min · $15</span></div><div class="ao"><span>Oxygen infusion</span><span>+5 min · $10</span></div></div></article><article class="svc2" data-id="YUYAHW3LXVG6YRKEBILPJR37" data-n="Firming Peptide Facial" data-p="145" data-d="1 hr 15 min"><h2>Firming Peptide Facial</h2><div class="pr">$145</div><div class="meta">1 hr 15 min</div><p>An age-defying treatment: Circadia’s firming peptide mask, advanced peptides and red LED light therapy.</p><a class="pick" href="https://book.squareup.com/appointments/bj9b3g5pm6ix2a/location/LF4TMKNX3GC0X/services/YUYAHW3LXVG6YRKEBILPJR37">Select <span class="arr" aria-hidden="true">→</span></a><div class="addons"><div class="lbl">Optional add-ons · you’ll choose these on the next step</div><div class="ao"><span>Nano infusion</span><span>+10 min · $25</span></div><div class="ao"><span>High frequency</span><span>+5 min · $10</span></div><div class="ao"><span>Microdermabrasion</span><span>+10 min · $15</span></div><div class="ao"><span>Oxygen infusion</span><span>+5 min · $10</span></div></div></article><div class="grp">Treatments</div><article class="svc2" data-id="M5AKVOP5SOLAZM7KXMSHX4WH" data-n="Microdermabrasion Facial" data-p="120" data-d="1 hr 10 min"><h2>Microdermabrasion Facial</h2><div class="pr">$120</div><div class="meta">1 hr 10 min</div><a class="pick" href="https://book.squareup.com/appointments/bj9b3g5pm6ix2a/location/LF4TMKNX3GC0X/services/M5AKVOP5SOLAZM7KXMSHX4WH">Select <span class="arr" aria-hidden="true">→</span></a><div class="addons"><div class="lbl">Optional add-ons · you’ll choose these on the next step</div><div class="ao"><span>LED light therapy</span><span>+10 min · $10</span></div><div class="ao"><span>Nano infusion</span><span>+10 min · $25</span></div><div class="ao"><span>High frequency</span><span>+5 min · $10</span></div><div class="ao"><span>Microdermabrasion</span><span>+10 min · $15</span></div><div class="ao"><span>Oxygen infusion</span><span>+5 min · $10</span></div></div></article><article class="svc2" data-id="F6XW4XGBFWYV6EDPXR7QYWQW" data-n="Microdermabrasion + Oxygen Infusion Facial" data-p="130" data-d="1 hr 15 min"><h2>Microdermabrasion + Oxygen Infusion Facial</h2><div class="pr">$130</div><div class="meta">1 hr 15 min</div><a class="pick" href="https://book.squareup.com/appointments/bj9b3g5pm6ix2a/location/LF4TMKNX3GC0X/services/F6XW4XGBFWYV6EDPXR7QYWQW">Select <span class="arr" aria-hidden="true">→</span></a><div class="addons"><div class="lbl">Optional add-ons · you’ll choose these on the next step</div><div class="ao"><span>LED light therapy</span><span>+10 min · $10</span></div><div class="ao"><span>Nano infusion</span><span>+10 min · $25</span></div><div class="ao"><span>High frequency</span><span>+5 min · $10</span></div><div class="ao"><span>Microdermabrasion</span><span>+10 min · $15</span></div><div class="ao"><span>Oxygen infusion</span><span>+5 min · $10</span></div></div></article><article class="svc2" data-id="3GKQ5UV4GV2YREDFDE7FLR5R" data-n="Customized Peel Facial · No Downtime" data-p="140" data-d="1 hr 10 min"><h2>Customized Peel Facial · No Downtime</h2><div class="pr">$140</div><div class="meta">1 hr 10 min</div><a class="pick" href="https://book.squareup.com/appointments/bj9b3g5pm6ix2a/location/LF4TMKNX3GC0X/services/3GKQ5UV4GV2YREDFDE7FLR5R">Select <span class="arr" aria-hidden="true">→</span></a><div class="addons"><div class="lbl">Optional add-ons · you’ll choose these on the next step</div><div class="ao"><span>LED light therapy</span><span>+10 min · $10</span></div><div class="ao"><span>Nano infusion</span><span>+10 min · $25</span></div><div class="ao"><span>High frequency</span><span>+5 min · $10</span></div><div class="ao"><span>Microdermabrasion</span><span>+10 min · $15</span></div><div class="ao"><span>Oxygen infusion</span><span>+5 min · $10</span></div></div></article><article class="svc2" data-id="WO6PLXO47FBMY2SHNZXOKNZP" data-n="The Back Facial" data-p="100" data-d="45 min"><h2>The Back Facial</h2><div class="pr">$100</div><div class="meta">45 min</div><a class="pick" href="https://book.squareup.com/appointments/bj9b3g5pm6ix2a/location/LF4TMKNX3GC0X/services/WO6PLXO47FBMY2SHNZXOKNZP">Select <span class="arr" aria-hidden="true">→</span></a><div class="addons"><div class="lbl">Optional add-ons · you’ll choose these on the next step</div><div class="ao"><span>LED light therapy</span><span>+10 min · $10</span></div><div class="ao"><span>Nano infusion</span><span>+10 min · $25</span></div><div class="ao"><span>High frequency</span><span>+5 min · $10</span></div><div class="ao"><span>Microdermabrasion</span><span>+10 min · $15</span></div><div class="ao"><span>Oxygen infusion</span><span>+5 min · $10</span></div></div></article></div>
+ <aside class="sum" id="sum" aria-live="polite">
+  <h2>Your appointment</h2>
+  <div class="row"><span>Choose a facial to start</span></div>
+  <div class="row sub">Add-ons and time come next</div>
+  <div class="dep">A $25 deposit holds your time. The rest is paid at your visit.</div>
+  <a class="btn btn-solid dis" aria-disabled="true" href="https://book.squareup.com/appointments/bj9b3g5pm6ix2a/location/LF4TMKNX3GC0X/services">Choose a time <span class="arr" aria-hidden="true">→</span></a>
+  <div class="note">New client? <a href="/intake/">Intake form</a></div>
+ </aside>
+</div>
+</main>
+<script>(()=>{const d=document,L=[...d.querySelectorAll('.svc2')],S=d.getElementById('sum');
+const pick=(a,scroll)=>{L.forEach(x=>{x.classList.toggle('sel',x===a);x.querySelector('.pick').innerHTML=x===a?'\u2713 Selected':'Select <span class="arr" aria-hidden="true">\u2192</span>'});
+ S.querySelector('.row').innerHTML='<span>'+a.dataset.n+'</span><span>$'+a.dataset.p+'</span>';S.querySelector('.row.sub').textContent=a.dataset.d+' \u00b7 add-ons and time on the next step';
+ const b=S.querySelector('.btn');b.href='https://book.squareup.com/appointments/bj9b3g5pm6ix2a/location/LF4TMKNX3GC0X/services/'+a.dataset.id;b.classList.remove('dis');b.removeAttribute('aria-disabled');history.replaceState(null,'','?s='+a.dataset.id);if(scroll)a.scrollIntoView({block:'nearest',behavior:'smooth'})};
+L.forEach(a=>{a.addEventListener('click',ev=>{if(a.classList.contains('sel')&&ev.target.closest('.pick'))return;ev.preventDefault();pick(a,true)})});
+const s=new URLSearchParams(location.search).get('s');const f=L.find(x=>x.dataset.id===s);if(f)pick(f,false);})()</script>
+<footer class="ftr">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <a class="logo" href="/" aria-label="VL Skin home"><img src="/images/logo-light.png" alt="VL Skin" width="640" height="203" loading="lazy"></a>
+        <p class="tagline">Facials designed around your skin.</p>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <ul><li><a href="https://www.google.com/maps/search/?api=1&query=13542+Ventura+Blvd+Sherman+Oaks+CA+91423" rel="noopener">13542 Ventura Blvd (Room 5)<br>Sherman Oaks, CA 91423</a></li><li>By appointment</li></ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul><li><a href="tel:+13237912141">(323) 791-2141</a></li><li><a href="mailto:vlskin.la@gmail.com">vlskin.la@gmail.com</a></li><li><a href="https://www.instagram.com/vlskin.la/" rel="noopener">Instagram</a></li></ul>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul><li><a href="/">Home</a></li><li><a href="/#facials">Facials &amp; pricing</a></li><li><a href="/contact/">Contact</a></li><li><a href="/book/">Book online</a></li></ul>
+      </div>
+    </div>
+    <div class="base"><span>© <span id="yr">2026</span> VL Skin · Sherman Oaks, Los Angeles</span><span>California licensed esthetician</span></div>
+  </div>
+</footer>
+<div class="mbook" id="mbook"><a class="btn btn-solid" href="/book/">Book a facial · New clients $99</a></div>
+<script src="/assets/vl.js?v=2" defer></script>
+</body>
+</html>

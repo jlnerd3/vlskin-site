@@ -3,7 +3,7 @@
 import json, html, os
 
 SQ = "https://book.squareup.com/appointments/bj9b3g5pm6ix2a/location/LF4TMKNX3GC0X/services"
-BOOK = SQ
+BOOK = "/book/"
 IG = "https://www.instagram.com/vlskin.la/"
 ADDR1, ADDR2 = "13542 Ventura Blvd (Room 5)", "Sherman Oaks, CA 91423"
 MAPS = "https://www.google.com/maps/search/?api=1&query=13542+Ventura+Blvd+Sherman+Oaks+CA+91423"
@@ -454,11 +454,7 @@ d.addEventListener('touchstart',e=>pre(e.target.closest&&e.target.closest('a[hre
 })();
 """
 
-REDIRECTS = """/book  s=:s  https://book.squareup.com/appointments/bj9b3g5pm6ix2a/location/LF4TMKNX3GC0X/services/:s  302!
-/book/  s=:s  https://book.squareup.com/appointments/bj9b3g5pm6ix2a/location/LF4TMKNX3GC0X/services/:s  302!
-/book  https://book.squareup.com/appointments/bj9b3g5pm6ix2a/location/LF4TMKNX3GC0X/services  302!
-/book/*  https://book.squareup.com/appointments/bj9b3g5pm6ix2a/location/LF4TMKNX3GC0X/services  302!
-/book-preview*  https://book.squareup.com/appointments/bj9b3g5pm6ix2a/location/LF4TMKNX3GC0X/services  302!
+REDIRECTS = """/book-preview*  https://book.squareup.com/appointments/bj9b3g5pm6ix2a/location/LF4TMKNX3GC0X/services  302!
 /home  /  301
 /home-*  /  301
 /contact-1  /contact  301
@@ -470,16 +466,105 @@ REDIRECTS = """/book  s=:s  https://book.squareup.com/appointments/bj9b3g5pm6ix2
 
 
 def book():
-    style = '<style>main{padding-top:84px}.bookbar{height:64px;display:flex;align-items:center;background:var(--cream)}.bookbar .wrap{display:flex;align-items:baseline;justify-content:space-between;gap:16px}.bookbar h1{font-size:clamp(22px,3vw,30px);margin:0}.depnote{font-size:13px;letter-spacing:.06em;opacity:.75;white-space:nowrap}.bookfill{overflow:hidden;height:1700px;background:#fff;border-top:36px solid #fff;box-shadow:0 -37px 0 -36px var(--line)}.bookfill iframe{display:block;width:100%;height:calc(100% + 64px);margin-top:-64px;border:0}@media (max-width:900px){html,body{height:100%;overflow:hidden;overscroll-behavior:none}main{padding-top:72px}.bookbar{height:76px}.bookbar .wrap{display:block;padding-top:12px}.bookbar h1{font-size:21px;white-space:nowrap}.depnote{display:block;margin-top:5px;font-size:11px;letter-spacing:.02em}.bookfill{height:calc(100vh - 172px);height:calc(100dvh - 172px);border-top-width:24px}}</style>'
-    return head("Book your facial | VL Skin", "Book your facial with Vanessa \u2014 choose a service and pick your time.", "/book/", extra=style) + "<body>\n" + header("book", inner=True) + f"""
+    style = """<style>
+.bk{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(32px,5vw,72px);align-items:start;padding-top:clamp(130px,12vw,150px);padding-bottom:120px}
+.bk-top{grid-column:1/-1;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.bk-top h1{font-size:clamp(34px,3.6vw,52px);line-height:1.04;margin:12px 0 0}
+.steps{display:flex;gap:26px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.steps>span{display:flex;align-items:center;gap:9px}
+.steps b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);font-weight:500;font-size:10px;letter-spacing:0}
+.steps .on{color:var(--ink)}.steps .on b{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.grp{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:38px 0 6px;display:flex;align-items:center;gap:14px}
+.grp:first-child{margin-top:0}
+.grp::after{content:"";flex:1;height:1px;background:var(--line)}
+.svc2{display:grid;grid-template-columns:1fr auto;gap:6px 24px;padding:24px 4px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .2s;border-radius:6px}
+.svc2:hover{background:rgba(255,255,255,.45)}
+.svc2 h2{font-size:22px;margin:0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.svc2 .tag{font:500 9px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;background:var(--ink);color:var(--cream);padding:6px 9px;border-radius:20px;white-space:nowrap}
+.svc2 .pr{font-family:var(--serif);font-size:22px;text-align:right}
+.svc2 .meta{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.svc2 p{grid-column:1/-1;margin:6px 0 0;color:var(--muted);font-size:15px;line-height:1.6;max-width:620px}
+.svc2 .pick{grid-column:1/-1;justify-self:start;margin-top:10px;font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink);background:none;border:0;padding:6px 0;cursor:pointer;text-decoration:none}
+.svc2.sel{background:#fff;border:1px solid var(--ink);padding:24px 22px;margin:8px 0}
+.svc2.sel .pick{color:var(--brass)}
+.addons{grid-column:1/-1;margin-top:16px;border-top:1px solid var(--line);padding-top:14px;display:none}
+.svc2.sel .addons{display:block}
+.addons .lbl{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.ao{display:flex;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.ao:last-child{border-bottom:0}
+.ao span:first-child{flex:1}.ao span:last-child{color:var(--muted);font-size:13px}
+.sum{position:sticky;top:110px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:28px;box-shadow:0 24px 60px -40px rgba(43,31,29,.4)}
+.sum h2{font-size:24px;margin:0 0 18px}
+.sum .row{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding:10px 0;border-bottom:1px solid var(--line)}
+.sum .row.sub{font-size:13px;color:var(--muted)}
+.sum .dep{font-size:12px;color:var(--muted);margin-top:14px;line-height:1.55}
+.sum .btn{width:100%;justify-content:center;margin-top:20px}
+.sum .btn.dis{opacity:.35;pointer-events:none}
+.sum .note{font-size:12px;color:var(--muted);margin-top:14px;text-align:center}
+.sum .note a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+#mbook{display:none!important}
+@media(max-width:900px){
+ .bk{grid-template-columns:1fr;padding-top:110px;padding-bottom:40px}
+ .steps{gap:12px}.steps>span i{display:none}
+ .sum{position:fixed;left:0;right:0;bottom:0;top:auto;border-radius:16px 16px 0 0;padding:16px 20px calc(18px + env(safe-area-inset-bottom));z-index:20;box-shadow:0 -12px 40px -20px rgba(43,31,29,.35)}
+ .sum h2,.sum .row.sub,.sum .dep,.sum .note{display:none}
+ .sum .row{border:0;padding:0 0 2px;font-size:15px}
+ .sum .btn{margin-top:10px}
+ footer{padding-bottom:150px}
+}
+</style>"""
+    groups = [("Start here", ["First-Time Client Special"]),
+              ("Facials", ["Essential Facial", "Signature Facial", "Nano Infusion Facial", "Firming Peptide Facial"]),
+              ("Treatments", ["Microdermabrasion Facial", "Microdermabrasion + Oxygen Infusion Facial", "Customized Peel Facial · No Downtime", "The Back Facial"])]
+    ALL5 = ["led", "nano", "hf", "micro", "oxy"]
+    info = {
+      "First-Time Client Special": ("DW3CXB4X5ZXCHLDQDO6XQCB6", 99, "1 hr 5 min", "A skin analysis and a customized facial, with one treatment chosen for your skin: LED, oxygen infusion, microdermabrasion or high frequency.", ALL5),
+      "Essential Facial": ("SS35KFPBONPUJAXSMQ5HYZ7Z", 100, "45 min", "A focused refresh: double cleanse, skin analysis, exfoliation, extractions as needed and finishing skincare.", ALL5),
+      "Signature Facial": ("QTALNY6LC4LELE6OKVDTRDWL", 110, "1 hr", "Vanessa’s core facial, built around your skin that day. Extractions as needed, a treatment mask and LED light therapy.", ["nano", "hf", "micro", "oxy"]),
+      "Nano Infusion Facial": ("RTQJVXSZYXTHTI62B6NK76A5", 135, "1 hr 15 min", "For skin that looks tired or dull. Nano infusion with a customized vitamin C or peptide ampoule, LED therapy and a treatment mask.", ["hf", "micro", "oxy"]),
+      "Firming Peptide Facial": ("YUYAHW3LXVG6YRKEBILPJR37", 145, "1 hr 15 min", "An age-defying treatment: Circadia’s firming peptide mask, advanced peptides and red LED light therapy.", ["nano", "hf", "micro", "oxy"]),
+      "Microdermabrasion Facial": ("M5AKVOP5SOLAZM7KXMSHX4WH", 120, "1 hr 10 min", "", ALL5),
+      "Microdermabrasion + Oxygen Infusion Facial": ("F6XW4XGBFWYV6EDPXR7QYWQW", 130, "1 hr 15 min", "", ALL5),
+      "Customized Peel Facial · No Downtime": ("3GKQ5UV4GV2YREDFDE7FLR5R", 140, "1 hr 10 min", "", ALL5),
+      "The Back Facial": ("WO6PLXO47FBMY2SHNZXOKNZP", 100, "45 min", "", ALL5)}
+    AO = {"led": ("LED light therapy", "+10 min · $10"), "nano": ("Nano infusion", "+10 min · $25"), "hf": ("High frequency", "+5 min · $10"), "micro": ("Microdermabrasion", "+10 min · $15"), "oxy": ("Oxygen infusion", "+5 min · $10")}
+    rows = []
+    for g, names in groups:
+        rows.append(f'<div class="grp">{g}</div>')
+        for n in names:
+            sid, p, d, desc, ao = info[n]
+            first = n.startswith("First-Time")
+            tag = '<span class="tag">New clients</span>' if first else ""
+            adds = "".join(f'<div class="ao"><span>{AO[k][0]}</span><span>{AO[k][1]}</span></div>' for k in ao)
+            rows.append(f'<article class="svc2" data-id="{sid}" data-n="{e(n)}" data-p="{p}" data-d="{d}"><h2>{e(n)}{tag}</h2><div class="pr">${p}</div><div class="meta">{d}</div>'
+                        + (f'<p>{e(desc)}</p>' if desc else "")
+                        + f'<a class="pick" href="{SQ}/{sid}">Select {ARR}</a><div class="addons"><div class="lbl">Optional add-ons · you’ll choose these on the next step</div>{adds}</div></article>')
+    js = """<script>(()=>{const d=document,L=[...d.querySelectorAll('.svc2')],S=d.getElementById('sum');
+const pick=(a,scroll)=>{L.forEach(x=>{x.classList.toggle('sel',x===a);x.querySelector('.pick').innerHTML=x===a?'\\u2713 Selected':'Select <span class="arr" aria-hidden="true">\\u2192</span>'});
+ S.querySelector('.row').innerHTML='<span>'+a.dataset.n+'</span><span>$'+a.dataset.p+'</span>';S.querySelector('.row.sub').textContent=a.dataset.d+' \\u00b7 add-ons and time on the next step';
+ const b=S.querySelector('.btn');b.href='"""+SQ+"""/'+a.dataset.id;b.classList.remove('dis');b.removeAttribute('aria-disabled');history.replaceState(null,'','?s='+a.dataset.id);if(scroll)a.scrollIntoView({block:'nearest',behavior:'smooth'})};
+L.forEach(a=>{a.addEventListener('click',ev=>{if(a.classList.contains('sel')&&ev.target.closest('.pick'))return;ev.preventDefault();pick(a,true)})});
+const s=new URLSearchParams(location.search).get('s');const f=L.find(x=>x.dataset.id===s);if(f)pick(f,false);})()</script>"""
+    return head("Book your facial | VL Skin", "Choose your facial with Vanessa in Sherman Oaks, then pick a time. First facial $99.", "/book/", extra=style) + "<body>\n" + header("book", inner=True) + f"""
 <main id="main">
-  <div class="bookbar"><div class="wrap"><h1>Book your facial<em>.</em></h1><span class="depnote">$25 deposit · transfers with 24-hr notice · <a href="/intake/" style="color:inherit">Intake form</a></span></div></div>
-  <div class="bookfill">
-    <iframe id="bookframe" title="Book an appointment with Vanessa" src="https://book.squareup.com/appointments/bj9b3g5pm6ix2a/location/LF4TMKNX3GC0X/services"></iframe>
-  </div>
+<div class="wrap bk">
+ <div class="bk-top">
+  <div><div class="eyebrow">Online booking</div><h1>Choose your facial.</h1></div>
+  <div class="steps" aria-label="Booking steps"><span class="on"><b>1</b><i>Facial</i></span><span><b>2</b><i>Time</i></span><span><b>3</b><i>Details</i></span><span><b>4</b><i>Confirm</i></span></div>
+ </div>
+ <div class="bk-list">{"".join(rows)}</div>
+ <aside class="sum" id="sum" aria-live="polite">
+  <h2>Your appointment</h2>
+  <div class="row"><span>Choose a facial to start</span></div>
+  <div class="row sub">Add-ons and time come next</div>
+  <div class="dep">A $25 deposit holds your time. The rest is paid at your visit.</div>
+  <a class="btn btn-solid dis" aria-disabled="true" href="{SQ}">Choose a time {ARR}</a>
+  <div class="note">New client? <a href="/intake/">Intake form</a></div>
+ </aside>
+</div>
 </main>
-<script>(()=>{{const s=new URLSearchParams(location.search).get('s');if(s&&/^[A-Z0-9]{{10,40}}$/.test(s)){{document.getElementById('bookframe').src='https://book.squareup.com/appointments/bj9b3g5pm6ix2a/location/LF4TMKNX3GC0X/services/'+s;const n=document.querySelector('.depnote');if(n)n.innerHTML='Tap <b>Add</b>, then <b>Next</b> to pick your time &middot; $25 deposit';}}}})()</script>
-</body></html>"""
+{js}
+""" + footer()
 
 def book_preview():
     return '<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=/book/"><title>Book | VL Skin</title></head><body><a href="/book/">Book a facial</a></body></html>'
@@ -500,11 +585,11 @@ HEADERS = """/*
 def main():
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "publish")
     w = lambda p, s: (os.makedirs(os.path.dirname(os.path.join(out, p)), exist_ok=True), open(os.path.join(out, p), "w").write(s))
-    w("index.html", home()); w("contact/index.html", contact()); w("thank-you/index.html", thanks()); w("intake/index.html", intake()); w("intake-complete/index.html", intake_complete()); 
+    w("index.html", home()); w("contact/index.html", contact()); w("thank-you/index.html", thanks()); w("intake/index.html", intake()); w("intake-complete/index.html", intake_complete()); w("book/index.html", book()); 
     w("assets/vl.js", JS); w("_redirects", REDIRECTS); w("_headers", HEADERS)
     w("robots.txt", "User-agent: *\nAllow: /\nSitemap: https://vlskin.la/sitemap.xml\n")
     w("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-      '<url><loc>https://vlskin.la/</loc></url><url><loc>https://vlskin.la/contact/</loc></url></urlset>\n')
+      '<url><loc>https://vlskin.la/</loc></url><url><loc>https://vlskin.la/contact/</loc></url><url><loc>https://vlskin.la/book/</loc></url></urlset>\n')
     w("404.html", head("Page not found | VL Skin", DESC, "/404", '<meta name="robots" content="noindex">') + "<body>\n" + header("", inner=True) +
       f'<main id="main"><div class="wrap page-head" style="padding-bottom:160px"><div class="eyebrow">404</div><h1>This page has <em>moved.</em></h1>'
       f'<div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:36px"><a class="btn btn-solid" href="/">Go home {ARR}</a><a class="btn btn-line" href="{BOOK}">Book a facial</a></div></div></main>' + footer())
