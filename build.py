@@ -469,7 +469,7 @@ def book():
     <iframe id="bookframe" title="Book an appointment with Vanessa" src="https://book.squareup.com/appointments/bj9b3g5pm6ix2a/location/LF4TMKNX3GC0X/services"></iframe>
   </div>
 </main>
-<script>(()=>{{const s=new URLSearchParams(location.search).get('s');if(s&&/^[A-Z0-9]{{10,40}}$/.test(s))document.getElementById('bookframe').src='https://book.squareup.com/appointments/bj9b3g5pm6ix2a/location/LF4TMKNX3GC0X/services/'+s;}})()</script>
+<script>(()=>{{const s=new URLSearchParams(location.search).get('s');if(s&&/^[A-Z0-9]{{10,40}}$/.test(s)){{document.getElementById('bookframe').src='https://book.squareup.com/appointments/bj9b3g5pm6ix2a/location/LF4TMKNX3GC0X/services/'+s;const n=document.querySelector('.depnote');if(n)n.innerHTML='Tap <b>Add</b>, then <b>Next</b> to pick your time &middot; $25 deposit';}}}})()</script>
 </body></html>"""
 
 def book_preview():
