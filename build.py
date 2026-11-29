@@ -351,7 +351,7 @@ def about():
 """ + footer()
 
 
-INTAKE_FORM = """<form name="intake" id="intakeForm" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSeRUDSl35DiqK25osMxyzIvgsKFsu_pwQS7PGMiSh6rro-AAg/formResponse" target="gf_target" class="contact-form rise" style="grid-column:1/-1;max-width:720px">
+INTAKE_FORM = """<form name="intake" id="intakeForm" novalidate method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSeRUDSl35DiqK25osMxyzIvgsKFsu_pwQS7PGMiSh6rro-AAg/formResponse" target="gf_target" class="contact-form rise" style="grid-column:1/-1;max-width:720px">
   <h2 class="h2" style="font-size:clamp(28px,3vw,40px);margin:48px 0 20px">About you</h2>
   <div class="f-row">
     <label class="field"><span>First name <i>(required)</i></span><input type="text" name="entry.735523182" required autocomplete="given-name"></label>
@@ -425,12 +425,32 @@ INTAKE_FORM = """<form name="intake" id="intakeForm" method="POST" action="https
   <div class="f-row">
     <label class="field"><span>Type your full name as signature <i>(required)</i></span><input type="text" name="entry.2007812664" required></label>
   </div>
+  <p class="vl-sum" id="intakeSum" role="alert" hidden></p>
   <button type="submit" class="btn btn-solid">Submit intake {ARR}</button>
   <p class="note">Your answers go only to Vanessa.</p>
 </form>
 <iframe name="gf_target" id="gfFrame" style="display:none" title=""></iframe>
+<style>
+#intakeForm .miss>span,#intakeForm .miss em{color:#9b2c2c}
+#intakeForm .miss input:not([type=radio]):not([type=checkbox]),#intakeForm .miss textarea{border-bottom-color:#9b2c2c;box-shadow:0 1px 0 #9b2c2c}
+#intakeForm .miss .vl-checks label{border-color:#9b2c2c}
+#intakeForm .vl-err{display:block;margin-top:8px;font:500 13px/1.4 var(--sans);color:#9b2c2c}
+#intakeForm .vl-agree.miss input{outline:2px solid #9b2c2c;outline-offset:2px}
+.vl-sum{margin:0 0 18px;padding:14px 16px;border-radius:6px;background:#f6e3e1;color:#7a2222;font:500 15px/1.5 var(--sans)}
+</style>
 <script>(()=>{const f=document.getElementById('intakeForm');let sent=false;
-f.addEventListener('submit',()=>{document.getElementById('skinJoin').value=[...f.querySelectorAll('input[data-skin]:checked')].map(c=>c.value).join(', ');sent=true;setTimeout(()=>{if(sent)location.href='/intake-complete/'},2500)});
+const box=el=>el.closest('.field,.vl-agree')||el.parentElement;
+const msg=el=>el.type==='radio'?'Please choose one.':el.type==='checkbox'?'Please check this box to continue.':el.type==='email'&&el.value.trim()?'Please enter a valid email, like name@example.com.':'Please fill this in.';
+const bad=el=>{if(el.type==='radio')return !f.querySelector('input[name="'+el.name+'"]:checked');if(el.type==='checkbox')return !el.checked;const v=el.value.trim();if(!v)return true;if(el.type==='email')return !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);return false};
+const sum=document.getElementById('intakeSum');
+const say=n=>n===1?'One question still needs an answer. It is marked in red above.':n+' questions still need an answer. They are marked in red above.';
+const unmark=b=>{b.classList.remove('miss');const e=b.classList.contains('vl-agree')?b.nextElementSibling:b.querySelector('.vl-err');e&&e.classList&&e.classList.contains('vl-err')&&e.remove()};
+function check(){f.querySelectorAll('.miss').forEach(unmark);const seen=new Set(),miss=[];
+ f.querySelectorAll('[required]').forEach(el=>{const k=el.type==='radio'?'r:'+el.name:el;if(seen.has(k))return;seen.add(k);if(!bad(el))return;const b=box(el);b.classList.add('miss');const e=document.createElement('small');e.className='vl-err';e.textContent=msg(el);if(b.classList.contains('vl-agree'))b.after(e);else b.appendChild(e);miss.push(b)});
+ sum.hidden=!miss.length;if(miss.length)sum.textContent=say(miss.length);return miss}
+const recheck=e=>{const el=e.target;if(!el.matches||!el.matches('input,textarea'))return;const b=box(el);if(!b.classList.contains('miss'))return;const req=b.querySelector('[required]');if(req&&!bad(req)){unmark(b);const n=f.querySelectorAll('.miss').length;sum.hidden=!n;if(n)sum.textContent=say(n)}};
+f.addEventListener('input',recheck);f.addEventListener('change',recheck);
+f.addEventListener('submit',e=>{const miss=check();if(miss.length){e.preventDefault();miss[0].scrollIntoView({behavior:'smooth',block:'center'});const t=miss[0].querySelector('input,textarea');t&&setTimeout(()=>t.focus({preventScroll:true}),400);return}document.getElementById('skinJoin').value=[...f.querySelectorAll('input[data-skin]:checked')].map(c=>c.value).join(', ');sent=true;setTimeout(()=>{if(sent)location.href='/intake-complete/'},2500)});
 document.getElementById('gfFrame').addEventListener('load',()=>{if(sent)location.href='/intake-complete/'});})()</script>"""
 INTAKE_FORM = INTAKE_FORM.replace("{ARR}", ARR)
 

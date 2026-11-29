@@ -109,6 +109,8 @@
 .chk input{margin-top:3px;width:18px;height:18px;accent-color:#2b2220;flex:none}
 .policy{background:var(--cream);border-radius:6px;padding:16px 18px;font-size:13.5px;line-height:1.6;color:var(--muted);margin-top:18px}
 .card-box{border:1px solid var(--line);border-radius:6px;padding:14px;min-height:56px;margin-top:6px;background:#fff}
+.fld.miss label{color:#9b2c2c}.fld.miss input{border-color:#9b2c2c;box-shadow:0 0 0 1px #9b2c2c}
+.chk.miss{color:#9b2c2c}
 .err{color:#9b2c2c;font-size:13.5px;margin-top:12px;min-height:18px}
 .nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
 .back{background:none;border:0;font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;cursor:pointer;color:var(--ink);padding:10px 0}
@@ -286,15 +288,16 @@ function go(n){st.step=n;d.body.classList.toggle('bdone',n===5);d.querySelectorA
  if(n===4)initCard();
  sum();scrollTo({top:0,behavior:'smooth'})}
 async function next(e){e&&e.preventDefault();if(!ready())return;
- if(st.step===3){const f=$('fDetails');const bad=[...f.querySelectorAll('input[required]')].find(i=>!i.value.trim()||(i.type==='email'&&!/^\S+@\S+\.\S+$/.test(i.value.trim()))||(i.type==='tel'&&i.value.replace(/\D/g,'').length<10));if(bad){const lbl=bad.previousElementSibling.textContent.toLowerCase();$('err3').textContent=!bad.value.trim()?'Please fill in '+lbl+'.':'Please check your '+lbl+'.';bad.focus();return}$('err3').textContent=''}
+ if(st.step===3){const f=$('fDetails');const bad=[...f.querySelectorAll('input[required]')].find(i=>!i.value.trim()||(i.type==='email'&&!/^\S+@\S+\.\S+$/.test(i.value.trim()))||(i.type==='tel'&&i.value.replace(/\D/g,'').length<10));f.querySelectorAll('.fld.miss').forEach(x=>x.classList.remove('miss'));if(bad){const lbl=bad.previousElementSibling.textContent.toLowerCase();bad.closest('.fld').classList.add('miss');$('err3').textContent=!bad.value.trim()?'Please fill in '+lbl+'.':'Please check your '+lbl+'.';bad.focus();bad.scrollIntoView({block:'center'});return}$('err3').textContent=''}
  if(st.step===4)return book();go(st.step+1)}
+$('fDetails').addEventListener('input',e=>{const x=e.target.closest('.fld');x&&x.classList.remove('miss')});$('agree').addEventListener('change',()=>{$('agree').closest('.chk').classList.remove('miss');$('err4').textContent=''});
 $('nextB').onclick=next;$('mbarB').onclick=next;$('sumB').onclick=next;$('backB').onclick=()=>go(st.step-1);
 // payment
 let card=null;
 async function initCard(){if(card||st.demo||!PAY)return;try{const c=await (await fetch('/.netlify/functions/config')).json();
  await new Promise((res,rej)=>{const sc=d.createElement('script');sc.src='https://web.squarecdn.com/v1/square.js';sc.onload=res;sc.onerror=rej;d.head.appendChild(sc)});
  const p=window.Square.payments(c.appId,c.locationId);card=await p.card({style:{'.input-container':{borderColor:'#e6ddd3',borderRadius:'6px'},'.input-container.is-focus':{borderColor:'#2b2220'},input:{fontFamily:'sans-serif',color:'#2b2220'}}});$('cardPh').remove();await card.attach('#card-container')}catch(_){$('cardPh').textContent='The card form could not load. Please refresh the page.'}}
-async function book(){const err=$('err4');err.textContent='';if(!$('agree').checked){err.textContent='Please agree to the cancellation policy.';return}
+async function book(){const err=$('err4');err.textContent='';if(!$('agree').checked){err.textContent='Please check the box to agree to the cancellation policy.';$('agree').closest('.chk').classList.add('miss');$('agree').focus();return}
  const btns=[$('nextB'),$('mbarB'),$('sumB')];btns.forEach(b=>b.classList.add('dis'));
  try{let token=null;if(!st.demo&&PAY){if(!card)throw new Error('The card form did not load. Please refresh the page.');const t=await card.tokenize();if(t.status!=='OK')throw new Error('Please check your card details.');token=t.token}
   const body={service:st.svc,minutes:mins(),start_at:st.slot.start_at,team_member_id:st.slot.team_member_id,version:st.slot.service_variation_version,segments:st.slot.segments,addons:[...st.adds].map(k=>AO[k][0]),total:total(),
