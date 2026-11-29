@@ -19,11 +19,9 @@ export default async (req, context) => {
   if (req.method !== "POST") return json({ error: "method" }, 405);
   let b;
   try { b = await req.json(); } catch { return json({ error: "Please try again." }, 400); }
-  // Spam guards: a hidden field people never fill, and at most 4 bookings per visitor per hour.
+  // Spam guard: a hidden field people never fill.
   if (b.website) return json({ error: "Please try again." }, 400);
-  const ip = context?.ip || req.headers.get("x-nf-client-connection-ip") || "unknown";
-  if (await overLimit("book:" + ip, 4, 3600e3))
-    return json({ error: "Too many booking attempts. Please text Vanessa at (323) 791-2141." }, 429);
+
   const c = b.customer || {};
   const email = clean(c.email, 120).toLowerCase();
   const phone = phoneE164(c.phone);
@@ -32,6 +30,11 @@ export default async (req, context) => {
   if (!clean(c.given_name) || !clean(c.family_name) || !/^\S+@\S+\.\S+$/.test(email) || !phone)
     return json({ error: "Please check your name, email and phone number." }, 400);
   if (Date.parse(b.start_at) < Date.now()) return json({ error: "That time has passed. Please pick another." }, 400);
+
+  // At most 8 booking attempts per connection per hour (only well-formed requests count).
+  const ip = context?.ip || req.headers.get("x-nf-client-connection-ip") || "unknown";
+  if (await overLimit("book:" + ip, 8, 3600e3))
+    return json({ error: "Too many booking attempts. Please text Vanessa at (323) 791-2141." }, 429);
 
   let payment = null;
   try {
