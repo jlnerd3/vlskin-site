@@ -1,3 +1,8 @@
+/book  s=:s  https://book.squareup.com/appointments/bj9b3g5pm6ix2a/location/LF4TMKNX3GC0X/services/:s  302!
+/book/  s=:s  https://book.squareup.com/appointments/bj9b3g5pm6ix2a/location/LF4TMKNX3GC0X/services/:s  302!
+/book  https://book.squareup.com/appointments/bj9b3g5pm6ix2a/location/LF4TMKNX3GC0X/services  302!
+/book/*  https://book.squareup.com/appointments/bj9b3g5pm6ix2a/location/LF4TMKNX3GC0X/services  302!
+/book-preview*  https://book.squareup.com/appointments/bj9b3g5pm6ix2a/location/LF4TMKNX3GC0X/services  302!
 /home  /  301
 /home-*  /  301
 /contact-1  /contact  301

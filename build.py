@@ -2,7 +2,8 @@
 """Builds the VL Skin static site into ./publish"""
 import json, html, os
 
-BOOK = "/book/"
+SQ = "https://book.squareup.com/appointments/bj9b3g5pm6ix2a/location/LF4TMKNX3GC0X/services"
+BOOK = SQ
 IG = "https://www.instagram.com/vlskin.la/"
 ADDR1, ADDR2 = "13542 Ventura Blvd (Room 5)", "Sherman Oaks, CA 91423"
 MAPS = "https://www.google.com/maps/search/?api=1&query=13542+Ventura+Blvd+Sherman+Oaks+CA+91423"
@@ -94,14 +95,14 @@ def header(active, inner=False):
 <header class="{cls}" id="hdr">
   <div class="wrap">
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span></button>
-    <nav aria-label="Main">{nav('/', 'Home', 'home')}{nav('/book/', 'Book your facial', 'book')}{nav('/contact', 'Contact', 'contact')}</nav>
+    <nav aria-label="Main">{nav('/', 'Home', 'home')}{nav(BOOK, 'Book your facial', 'book')}{nav('/contact', 'Contact', 'contact')}</nav>
     <a class="logo" href="/" aria-label="VL Skin home"><img class="ll" src="/images/logo-light.png" alt="VL Skin" width="640" height="203"><img class="ld" src="/images/logo-dark.png" alt="" width="640" height="203"></a>
     <div class="hdr-cta"><a class="btn" href="{BOOK}"><span class="hide-sm">Book a facial</span><span class="show-sm">Book</span></a></div>
   </div>
 </header>
 <div class="drawer" id="drawer" aria-hidden="true">
   <a class="big" href="/">Home</a>
-  <a class="big" href="/book/">Book your facial</a>
+  <a class="big" href="{BOOK}">Book your facial</a>
   <a class="big" href="/intake/">Intake form</a>
   <a class="big" href="/contact">Contact</a>
   <a class="btn btn-light drawer-book" href="{BOOK}">Book a facial {ARR}</a>
@@ -156,7 +157,7 @@ def home():
     for n, dur, d, p, tag in SERVICES:
         t = f'<span class="tag">{tag}</span>' if tag else ""
         sid = SQ_IDS.get(n, "")
-        link = f'<a class="svc-link" href="/book/?s={sid}" aria-label="Book {e(n)}"></a>' if sid else ""
+        link = f'<a class="svc-link" href="{SQ}/{sid}" aria-label="Book {e(n)}"></a>' if sid else ""
         book = f'<span class="svc-book">Book this facial {ARR}</span>' if sid else ""
         svcs += f'<article class="svc rise"><h3>{e(n)}{t}</h3><div class="price">{p}</div><div class="dur">{e(dur)}</div><p>{e(d)}</p>{book}{link}</article>'
     return head("Facials in Sherman Oaks | VL Skin by Vanessa", DESC, "/", ld()) + "<body>\n" + header("home") + f"""
@@ -450,7 +451,12 @@ d.addEventListener('touchstart',e=>pre(e.target.closest&&e.target.closest('a[hre
 })();
 """
 
-REDIRECTS = """/home  /  301
+REDIRECTS = """/book  s=:s  https://book.squareup.com/appointments/bj9b3g5pm6ix2a/location/LF4TMKNX3GC0X/services/:s  302!
+/book/  s=:s  https://book.squareup.com/appointments/bj9b3g5pm6ix2a/location/LF4TMKNX3GC0X/services/:s  302!
+/book  https://book.squareup.com/appointments/bj9b3g5pm6ix2a/location/LF4TMKNX3GC0X/services  302!
+/book/*  https://book.squareup.com/appointments/bj9b3g5pm6ix2a/location/LF4TMKNX3GC0X/services  302!
+/book-preview*  https://book.squareup.com/appointments/bj9b3g5pm6ix2a/location/LF4TMKNX3GC0X/services  302!
+/home  /  301
 /home-*  /  301
 /contact-1  /contact  301
 /services-store*  /#facials  301
@@ -486,11 +492,11 @@ HEADERS = """/fonts/*
 def main():
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "publish")
     w = lambda p, s: (os.makedirs(os.path.dirname(os.path.join(out, p)), exist_ok=True), open(os.path.join(out, p), "w").write(s))
-    w("index.html", home()); w("contact/index.html", contact()); w("thank-you/index.html", thanks()); w("intake/index.html", intake()); w("intake-complete/index.html", intake_complete()); w("book-preview/index.html", book_preview()); w("book/index.html", book())
+    w("index.html", home()); w("contact/index.html", contact()); w("thank-you/index.html", thanks()); w("intake/index.html", intake()); w("intake-complete/index.html", intake_complete()); 
     w("assets/vl.js", JS); w("_redirects", REDIRECTS); w("_headers", HEADERS)
     w("robots.txt", "User-agent: *\nAllow: /\nSitemap: https://vlskin.la/sitemap.xml\n")
     w("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-      '<url><loc>https://vlskin.la/</loc></url><url><loc>https://vlskin.la/contact</loc></url><url><loc>https://vlskin.la/book/</loc></url></urlset>\n')
+      '<url><loc>https://vlskin.la/</loc></url><url><loc>https://vlskin.la/contact</loc></url></urlset>\n')
     w("404.html", head("Page not found | VL Skin", DESC, "/404") + "<body>\n" + header("", inner=True) +
       f'<main id="main"><div class="wrap page-head" style="padding-bottom:160px"><div class="eyebrow">404</div><h1>This page has <em>moved.</em></h1>'
       f'<div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:36px"><a class="btn btn-solid" href="/">Go home {ARR}</a><a class="btn btn-line" href="{BOOK}">Book a facial</a></div></div></main>' + footer())
