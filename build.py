@@ -24,7 +24,7 @@ REVIEWS = [
 ]
 
 SERVICES = [
- ("First-Time Client Special", "1 hr 5 min · New clients", "The place to start: a skin analysis and a customized facial with one add-on.", "$99", "Start here"),
+ ("First-Time Client Special", "1 hr 5 min · New clients", "The place to start: a skin analysis and a customized facial with one add-on.", "$99", None),
  ("Essential Facial", "45 min", "A focused refresh when time is short. Double cleanse, exfoliation, extractions as needed and finishing products.", "$100", None),
  ("Signature Facial", "1 hr", "Vanessa's core facial, built around your skin that day. Extractions as needed, a treatment mask and LED light therapy.", "$110", None),
  ("Nano Infusion Facial", "1 hr 15 min", "For skin that looks tired or dull. Nano infusion with a customized vitamin C or peptide ampoule, LED therapy and a treatment mask.", "$135", None),
