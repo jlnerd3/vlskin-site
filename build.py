@@ -280,6 +280,10 @@ FORM = """<div class="contact-form rise d1"><h2 class="h2" style="font-size:clam
   <p class="note">Ready to book? <a href="BOOK">Choose a time online</a> — it's the fastest way in.</p>
 </form></div>""".replace("ARR", ARR).replace("BOOK", BOOK)
 
+# Portrait on the About page. Vanessa will send a new photo; until then the page runs without one.
+# To restore: ABOUT_PORTRAIT = '<div class="pic frame rise">' + img("NEW-PHOTO", "Portrait of Vanessa ...", "(max-width: 900px) 100vw, 46vw", eager=True) + '</div>'
+ABOUT_PORTRAIT = ""
+
 def about():
     d = "Meet Vanessa, the California licensed esthetician behind VL Skin in Sherman Oaks. Text, call, email or send her a message."
     style = """<style>
@@ -288,6 +292,7 @@ def about():
 .ab-hero .pic{grid-column:1/span 6;aspect-ratio:4/5;position:sticky;top:110px}
 .ab-hero .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .ab-hero .txt{grid-column:8/span 5;padding-top:clamp(8px,2vw,32px)}
+@media(min-width:901px){.ab-hero.no-pic .txt{grid-column:1/span 8;padding-top:0}}
 .ab-hero h1{font-size:clamp(52px,6.4vw,96px);line-height:.95;margin:0 0 clamp(36px,4vw,56px)}
 .ab-hero .open{font:300 clamp(24px,2.3vw,32px)/1.3 var(--serif);color:var(--ink);margin:0 0 32px;padding-left:22px;border-left:1px solid var(--brass)}
 .ab-hero .body p{font-size:17px;line-height:1.75;margin:0 0 20px;max-width:34em}
@@ -312,9 +317,9 @@ def about():
 </style>"""
     return head("About Vanessa | VL Skin in Sherman Oaks", d, "/about/", style) + "<body>\n" + header("about", inner=True) + f"""
 <main id="main">
-  <section class="ab-hero" aria-labelledby="ab-h">
+  <section class="ab-hero{'' if ABOUT_PORTRAIT else ' no-pic'}" aria-labelledby="ab-h">
     <div class="wrap split">
-      <div class="pic frame rise">{img("vlskin-dsc03300", "Portrait of Vanessa, the esthetician behind VL Skin, in her Sherman Oaks studio", "(max-width: 900px) 100vw, 46vw", eager=True)}</div>
+      {ABOUT_PORTRAIT}
       <div class="txt rise d1">
         <div class="eyebrow">About</div>
         <h1 id="ab-h">Meet <em>Vanessa.</em></h1>
