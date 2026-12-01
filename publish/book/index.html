@@ -286,7 +286,7 @@ $('slots').addEventListener('click',async e=>{const b=e.target.closest('button')
 $('prevM').onclick=()=>{st.month=new Date(st.month.getFullYear(),st.month.getMonth()-1,1);st.day=null;r2()};
 $('nextM').onclick=()=>{st.month=new Date(st.month.getFullYear(),st.month.getMonth()+1,1);st.day=null;r2()};
 // summary + nav
-const PAY=false; // deposit off for now; set true to take the $25 deposit again
+const PAY=true; // $25 deposit on; set false to turn it off
 const LABEL=PAY?{1:'Choose a time',2:'Continue',3:'Continue to deposit',4:'Book appointment · $25 deposit'}:{1:'Choose a time',2:'Continue',3:'Review & book',4:'Book appointment'};
 function ready(){if(st.step===1)return !!st.svc;if(st.step===2)return !!st.slot;if(st.step===3)return true;if(st.step===4)return true;return false}
 function sum(){const s=svc();let rows=s?['<div class="row"><span>'+s[1]+'</span><span>$'+s[2]+'</span></div>']:['<div class="row sub"><span>Choose a facial to start</span></div>'];

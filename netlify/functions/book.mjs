@@ -5,7 +5,7 @@ import { json, sq, variation, addons as addonServices, idem, overLimit, LOCATION
 const ID = /^[A-Z0-9]{10,40}$/;
 const DEPOSIT = 2500; // cents
 // Deposit switched off for now (Nov 28): bookings go through with no card. Set to true to require it again.
-const DEPOSIT_ON = false;
+const DEPOSIT_ON = true;
 const clean = (s, n = 200) => String(s || "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, n);
 
 function phoneE164(p) {
